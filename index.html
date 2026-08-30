@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hafiz Shamnad — Cybersecurity Researcher & DevSecOps Engineer</title>
+  <meta name="description" content="Portfolio of Hafiz Shamnad — Cybersecurity Researcher, DevSecOps Engineer, and Cloud Security Specialist dedicated to securing digital infrastructure.">
+  <meta name="keywords" content="Hafiz Shamnad, Cybersecurity, DevSecOps, Penetration Testing, Ethical Hacker, SentinelDock, Cloud Security, Python, Java, C">
+  
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="Hafiz Shamnad — Cybersecurity Researcher & DevSecOps Engineer">
+  <meta property="og:description" content="Securing digital landscapes and building robust DevSecOps automation. View projects, certs, and interactive security tools.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" type="image/png" href="assets/img/favicon.ico">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="dark-mode">
+
+  <!-- BACKGROUND DECORATIONS -->
+  <div class="bg-decorations">
+    <div class="grid-overlay"></div>
+    <div class="radial-glow"></div>
+  </div>
+
+  <!-- FLOATING NAVIGATION BAR -->
+  <nav class="navbar" aria-label="Main Navigation">
+    <div class="nav-wrapper">
+      <a href="#/" class="nav-brand" aria-label="Hafiz Shamnad Home">
+        HAFIZ <span>SHAMNAD</span>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="#/" class="nav-link active">Home</a></li>
+        <li><a href="#/about" class="nav-link">About</a></li>
+        <li><a href="#/projects" class="nav-link">Projects</a></li>
+        <li><a href="#/ctf" class="nav-link">CTF Arena</a></li>
+        <li><a href="#/contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="theme-toggle" aria-label="Toggle Light and Dark Mode">
+          <!-- Sun/Moon SVG is dynamically toggled in JS -->
+          <svg id="themeToggleIcon" viewBox="0 0 24 24"></svg>
+        </button>
+        <a href="#/contact" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.75rem;">Hire Me</a>
+        <button id="hamburgerBtn" class="hamburger-btn" aria-label="Toggle Mobile Navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <a href="#/" class="mobile-link active">Home</a>
+    <a href="#/about" class="mobile-link">About</a>
+    <a href="#/projects" class="mobile-link">Projects</a>
+    <a href="#/ctf" class="mobile-link">CTF Arena</a>
+    <a href="#/contact" class="mobile-link">Contact</a>
+  </div>
+
+  <!-- MAIN SPA ROUTER SHELL -->
+  <main id="appContent">
+
+    <!-- ────────────────────────────────────────────────────────
+         VIEW: HOME
+         ──────────────────────────────────────────────────────── -->
+    <div id="home-view" class="view-panel active">
+      
+      <!-- HERO -->
+      <section class="hero-wrapper">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <div class="hero-status-container">
+                <span class="badge badge-emerald">
+                  <span class="pulse-dot"></span> [ONLINE] Available for DevSecOps & Security Consulting
+                </span>
+              </div>
+              <h1 class="hero-title-main">
+                Hafiz <span>Shamnad</span>
+              </h1>
+              <div class="hero-sub-terminal">
+                <span id="typedRoles"></span>
+              </div>
+              <p class="hero-pitch-paragraph">
+                Cybersecurity Researcher and DevSecOps Engineer dedicated to securing digital infrastructure, implementing continuous automated security controls, and building resilient software systems.
+              </p>
+              <div class="hero-cta-group">
+                <a href="#/projects" class="btn btn-primary">Explore Projects</a>
+                <a href="#/ctf" class="btn btn-accent">Play CTF Arena</a>
+                <a href="#/contact" class="btn btn-secondary">Get In Touch</a>
+              </div>
+            </div>
+
+            <!-- Interactive Network Nodes Canvas -->
+            <div class="canvas-wrapper">
+              <div class="hud-overlay">
+                <div class="hud-card">SYS_STATUS: <span>ACTIVE</span></div>
+                <div class="hud-card">THREAT_LEVEL: <span>MINIMAL</span></div>
+              </div>
+              <canvas id="nodesCanvas" class="nodes-canvas"></canvas>
+              <div class="hud-logs-card">
+                <div class="hud-logs-scroll" id="hudLogsScroll">
+                  <div>[SYS] SentinelDock Container Protection initialized.</div>
+                  <div>[SYS] Scanning container registry: 0 vulnerabilities.</div>
+                  <div>[SYS] Port audit: 80, 443, 22 [SECURE]</div>
+                  <div>[SYS] TLS configuration compliance grade A+.</div>
+                  <div>[SYS] SSL policy check: HSTS, CSP header enforced.</div>
+                  <div>[SYS] Encrypting connection keys via AES-256.</div>
+                  <div>[SYS] Threat radar online. Monitoring network traffic logs.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERTISE PILLARS -->
+      <section class="section" style="border-top: 1px solid var(--border-muted);">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-tag">Expertise</div>
+            <h2 class="section-title">Core Engineering Pillars</h2>
+            <p class="section-subtitle">Combining deep offensive security research with scalable DevSecOps automation.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="pillar-card-wrapper">
+              <div class="pillar-icon-styled">🛡️</div>
+              <h3 class="pillar-title-styled">Cybersecurity & Ethical Hacking</h3>
+              <p class="pillar-desc-styled">Vulnerability assessment, penetration testing, threat modeling, and web application security auditing using Burp Suite, Metasploit, and Nmap.</p>
+            </div>
+
+            <div class="pillar-card-wrapper">
+              <div class="pillar-icon-styled">⚡</div>
+              <h3 class="pillar-title-styled">DevSecOps & CI/CD Security</h3>
+              <p class="pillar-desc-styled">Automating security guardrails, SAST/DAST container scans (Trivy), Docker image hardening (SentinelDock), and IaC compliance checks.</p>
+            </div>
+
+            <div class="pillar-card-wrapper">
+              <div class="pillar-icon-styled">💻</div>
+              <h3 class="pillar-title-styled">Secure Software Development</h3>
+              <p class="pillar-desc-styled">Building secure applications in Python, Java, C, and React with robust encryption (PBKDF2, AES-256) and strict authentication controls.</p>
+            </div>
+
+            <div class="pillar-card-wrapper">
+              <div class="pillar-icon-styled">🌐</div>
+              <h3 class="pillar-title-styled">Network & System Hardening</h3>
+              <p class="pillar-desc-styled">Packet analysis via Wireshark/PyShark, Linux kernel hardening (Kali/Ubuntu), firewall policies, and Kerberos ticket-based authentication.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="section services-section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-tag">Services & Solutions</div>
+            <h2 class="section-title">Security & DevOps Services</h2>
+            <p class="section-subtitle">Tailored security assessments and DevSecOps integration for modern engineering teams.</p>
+          </div>
+
+          <div class="grid-3">
+            <div class="premium-card">
+              <div class="service-icon-box">🔍</div>
+              <h3 class="service-title-text">Penetration Testing</h3>
+              <p class="service-description">Comprehensive vulnerability discovery across web applications, network endpoints, and cloud API services to identify flaws before attackers do.</p>
+              <div class="service-tags-box">
+                <span class="service-tag-pill">OWASP Top 10</span>
+                <span class="service-tag-pill">Vulnerability Scan</span>
+                <span class="service-tag-pill">API Audit</span>
+              </div>
+            </div>
+
+            <div class="premium-card">
+              <div class="service-icon-box">🚀</div>
+              <h3 class="service-title-text">DevSecOps Integration</h3>
+              <p class="service-description">Embed automated security testing (SAST/DAST/SCA) directly into GitHub Actions or GitLab pipelines to catch flaws pre-deployment.</p>
+              <div class="service-tags-box">
+                <span class="service-tag-pill">Docker Security</span>
+                <span class="service-tag-pill">Trivy Scanning</span>
+                <span class="service-tag-pill">CI/CD Guardrails</span>
+              </div>
+            </div>
+
+            <div class="premium-card">
+              <div class="service-icon-box">🛠️</div>
+              <h3 class="service-title-text">Custom Security Tools</h3>
+              <p class="service-description">Engineering bespoke security tooling, encryption utilities, network packet monitors, and automated threat intelligence parsers.</p>
+              <div class="service-tags-box">
+                <span class="service-tag-pill">Python Tooling</span>
+                <span class="service-tag-pill">Cryptography</span>
+                <span class="service-tag-pill">C / Java Systems</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTEGRATED CONTROL CENTER (CLI SHELL + SIMULATOR) -->
+      <section class="section control-center-section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-tag">Security Control Center</div>
+            <h2 class="section-title">Interactive Security Shell</h2>
+            <p class="section-subtitle">Simulate automated security audits or navigate the terminal console in real-time.</p>
+          </div>
+
+          <div class="control-center-wrapper">
+            <div class="control-tabs-header">
+              <div class="tabs-trigger-group">
+                <button class="tab-trigger-btn active" data-tab="tab-simulator">DevSecOps Auditor</button>
+                <button class="tab-trigger-btn" data-tab="tab-terminal">Security CLI Shell</button>
+              </div>
+              <div class="tab-header-status">STATUS: <span>ONLINE</span></div>
+            </div>
+
+            <!-- Tab 1: DevSecOps Auditor Simulator -->
+            <div id="tab-simulator" class="tab-view-content active">
+              <div class="audit-simulator-bar">
+                <input type="text" id="auditUrlInput" class="audit-host-input" value="https://secure-api.internal" placeholder="Enter target host url..." aria-label="Audit Target Host URL">
+                <button id="auditStartBtn" class="btn btn-primary">Run Security Audit</button>
+              </div>
+              <div class="audit-progress-container">
+                <div id="auditProgressFill" class="audit-progress-fill-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+              <div id="auditLogConsole" class="terminal-shell-box" style="height: 180px;">
+                <div class="terminal-line-output"><span style="color:var(--accent-emerald)">[SYSTEM]</span> Ready to analyze container configuration and web SSL policies. Click 'Run Security Audit'.</div>
+              </div>
+              
+              <div id="auditResultBox" class="audit-results-card">
+                <div class="audit-rating-grade">✔ SECURITY HARDENING COMPLIANCE: GRADE A+</div>
+                <p style="font-size:0.88rem; color:var(--text-secondary); margin-top:0.4rem;">Target host meets standard DevSecOps container security audits (HSTS headers active, TLS v1.3 compliance, zero critical Trivy vulnerability findings).</p>
+              </div>
+            </div>
+
+            <!-- Tab 2: Security CLI Terminal -->
+            <div id="tab-terminal" class="tab-view-content">
+              <div id="termBody" class="terminal-shell-box">
+                <div class="terminal-line-output" style="color:var(--accent-emerald)">Welcome to Hafiz Shamnad's Cyber Security Terminal CLI v4.0!</div>
+                <div class="terminal-line-output">Type '<span style="color:var(--accent-cyan)">help</span>' to list active terminal commands. Quick shortcut commands:</div>
+                <div class="terminal-line-output" style="margin-top:0.5rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+                  <button class="btn btn-secondary quick-cmd-btn" data-cmd="whoami" style="padding:0.25rem 0.6rem; font-size:0.7rem; font-family:var(--font-mono)">whoami</button>
+                  <button class="btn btn-secondary quick-cmd-btn" data-cmd="skills" style="padding:0.25rem 0.6rem; font-size:0.7rem; font-family:var(--font-mono)">skills</button>
+                  <button class="btn btn-secondary quick-cmd-btn" data-cmd="projects" style="padding:0.25rem 0.6rem; font-size:0.7rem; font-family:var(--font-mono)">projects</button>
+                  <button class="btn btn-secondary quick-cmd-btn" data-cmd="certs" style="padding:0.25rem 0.6rem; font-size:0.7rem; font-family:var(--font-mono)">certs</button>
+                  <button class="btn btn-secondary quick-cmd-btn" data-cmd="scan" style="padding:0.25rem 0.6rem; font-size:0.7rem; font-family:var(--font-mono)">scan</button>
+                </div>
+              </div>
+              <div class="term-cursor-input-line">
+                <span style="color:var(--accent-emerald); font-family:var(--font-mono);">visitor@hafiz-shamnad:~$</span>
+                <input type="text" id="termInput" class="term-input-field" placeholder="Type command here..." aria-label="Terminal Command Input">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CERTIFICATIONS AND CREDENTIALS -->
+      <section class="section" style="border-top: 1px solid var(--border-muted);">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-tag">Credentials</div>
+            <h2 class="section-title">Professional Certifications</h2>
+            <p class="section-subtitle">Verified professional credentials and cybersecurity accreditations.</p>
+          </div>
+
+          <div class="grid-3">
+            <div class="premium-card">
+              <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:1rem;">
+                <h4 style="font-family:var(--font-head); font-size:1.15rem; font-weight:700;">Certified Ethical Hacker v13 AI (CEH v13)</h4>
+                <span class="badge badge-emerald">2026</span>
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-secondary);">EC-Council</p>
+            </div>
+
+            <div class="premium-card">
+              <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:1rem;">
+                <h4 style="font-family:var(--font-head); font-size:1.15rem; font-weight:700;">Certified Penetration Tester (CPT)</h4>
+                <span class="badge badge-emerald">2025</span>
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-secondary);">RED TEAM HACKERS ACADEMY</p>
+            </div>
+
+            <div class="premium-card">
+              <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:1rem;">
+                <h4 style="font-family:var(--font-head); font-size:1.15rem; font-weight:700;">Google Cybersecurity Professional Certification</h4>
+                <span class="badge badge-emerald">2024</span>
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-secondary);">Google / Coursera</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEAMLESS CALL TO ACTIONS -->
+      <section class="section" style="background:var(--bg-alt); border-top:1px solid var(--border-muted);">
+        <div class="container">
+          <div class="premium-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:2rem; padding:3.5rem;">
+            <div>
+              <h3 style="font-family:var(--font-display); font-size:1.8rem; font-weight:800;">Initiate High-End Project Collaborations</h3>
+              <p style="color:var(--text-secondary); margin-top:0.4rem;">Available for penetration testing consulting, automated CI/CD security controls setup, and system auditing.</p>
+            </div>
+            <a href="#/contact" class="btn btn-primary">Establish Contact</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+
+    <!-- ────────────────────────────────────────────────────────
+         VIEW: ABOUT
+         ──────────────────────────────────────────────────────── -->
+    <div id="about-view" class="view-panel">
+      
+      <section class="section about-view-wrapper">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-tag">Biography</div>
+            <h2 class="section-title">Security by Design. Engineering with Precision.</h2>
+            <p class="section-subtitle">Dedicated to safeguarding digital infrastructure and building automated security controls.</p>
+          </div>
+
+          <div class="about-intro-grid">
+            <div class="about-image-card">
+              <img src="assets/img/hafiz-shamnad.jpeg" alt="Hafiz Shamnad Professional Portrait" onerror="this.src='https://via.placeholder.com/400x533/0d1321/00f090?text=Hafiz+Shamnad'">
+            </div>
+
+            <div>
+              <h3 style="font-family: var(--font-display); font-size:1.8rem; font-weight:800; margin-bottom:1rem;">
+                Hello! I'm <span style="color:var(--accent-emerald);">Hafiz Shamnad</span>.
+              </h3>
+              <p style="color:var(--text-secondary); font-size:1.05rem; line-height:1.8; margin-bottom:1.25rem;">
+                I am a passionate Cybersecurity Researcher and DevSecOps Engineer specializing in vulnerability assessment, cloud infrastructure security, ethical hacking, and automated security pipelines.
+              </p>
+              <p style="color:var(--text-secondary); font-size:1.05rem; line-height:1.8; margin-bottom:1.5rem;">
+                With a strong background in Computer Science Engineering (Cybersecurity), I bridge the gap between software development and security operations—ensuring applications are secure from initial code commit to cloud deployment.
+              </p>
+
+              <div class="about-details-list">
+                <div class="about-detail-item">
+                  <div class="detail-item-label">Location</div>
+                  <div class="detail-item-value">Kerala & Maharashtra, India</div>
+                </div>
+                <div class="about-detail-item">
+                  <div class="detail-item-label">Specialization</div>
+                  <div class="detail-item-value">DevSecOps & Pentesting</div>
+                </div>
+                <div class="about-detail-item">
+                  <div class="detail-item-label">Email Channels</div>
+                  <div class="detail-item-value">connectme.hafiz@gmail.com</div>
+                </div>
+                <div class="about-detail-item">
+                  <div class="detail-item-label">Consultation Status</div>
+                  <div class="detail-item-value" style="color:var(--accent-emerald);">● Available for Work</div>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:2rem;">
+                <a href="https://drive.google.com/file/d/1jLIatpB7MCe_QI6vJT_qYrtyh4GSi69a/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary">
+                  Download Official Resume (PDF)
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:0.25rem;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILL CAPABILITIES MATRIX -->
+      <section class="section" style="background:var(--bg-alt); border-top:1px solid var(--border-muted);">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-tag">Technical Matrix</div>
+            <h2 class="section-title">Technical Capabilities & Tooling</h2>
+            <p class="section-subtitle">Deep technical expertise across core engineering verticals and tooling ecosystems.</p>
+          </div>
+
+          <div class="skills-matrix-grid">
+            
+            <div class="skill-matrix-category">
+              <h3 class="skill-category-title"><span>🛡️</span> Cybersecurity & Pentesting</h3>
+              <div class="skills-tags-flex">
+                <span class="skill-tag-item">Vulnerability Assessment</span>
+                <span class="skill-tag-item">Penetration Testing</span>
+                <span class="skill-tag-item">Ethical Hacking</span>
+                <span class="skill-tag-item">Metasploit Framework</span>
+                <span class="skill-tag-item">Burp Suite Professional</span>
+                <span class="skill-tag-item">Nmap Packet Inspection</span>
+                <span class="skill-tag-item">BeEF Framework</span>
+                <span class="skill-tag-item">Hydra Password Audit</span>
+              </div>
+            </div>
+
+            <div class="skill-matrix-category">
+              <h3 class="skill-category-title"><span>⚡</span> DevSecOps & Cloud Security</h3>
+              <div class="skills-tags-flex">
+                <span class="skill-tag-item">SentinelDock Container Security</span>
+                <span class="skill-tag-item">Docker Image Scanning</span>
+                <span class="skill-tag-item">Trivy Vulnerability Scanner</span>
+                <span class="skill-tag-item">CI/CD Pipeline Guardrails</span>
+                <span class="skill-tag-item">Linux System Hardening</span>
+                <span class="skill-tag-item">Bash & Shell Scripting</span>
+                <span class="skill-tag-item">IaC Compliance Checks</span>
+              </div>
+            </div>
+
+            <div class="skill-matrix-category">
+              <h3 class="skill-category-title"><span>💻</span> Software & API Development</h3>
+              <div class="skills-tags-flex">
+                <span class="skill-tag-item">Python 3.x</span>
+                <span class="skill-tag-item">Java & Swing UI</span>
+                <span class="skill-tag-item">C Language (VCS Architecture)</span>
+                <span class="skill-tag-item">React.js Frontend</span>
+                <span class="skill-tag-item">Flask REST APIs</span>
+                <span class="skill-tag-item">SQL & Databases</span>
+                <span class="skill-tag-item">PBKDF2 & Cryptographic Hashing</span>
+              </div>
+            </div>
+
+            <div class="skill-matrix-category">
+              <h3 class="skill-category-title"><span>🌐</span> Network & Infrastructure</h3>
+              <div class="skills-tags-flex">
+                <span class="skill-tag-item">Wireshark Traffic Analysis</span>
+                <span class="skill-tag-item">PyShark Packet Capture</span>
+                <span class="skill-tag-item">Kerberos Ticket Protocols</span>
+                <span class="skill-tag-item">Firewall Rule Config</span>
+                <span class="skill-tag-item">Kali Linux Administration</span>
+                <span class="skill-tag-item">Tor Anonymous Routing</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- TIMELINE EXPERIENCE -->
+      <section class="section" style="border-top:1px solid var(--border-muted);">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-tag">Roadmap</div>
+            <h2 class="section-title">Experience & Academic Background</h2>
+            <p class="section-subtitle">An interactive chronicle of academic achievements and professional cybersecurity internships.</p>
+          </div>
+
+          <div class="timeline-interactive-wrapper">
+            <!-- Timeline Navigation Milestones -->
+            <div class="timeline-vertical-axis" id="timelineMilestones">
+              
+              <div class="timeline-milestone-marker active" data-index="0">
+                <div class="timeline-marker-node"></div>
+                <div class="timeline-marker-year">2024</div>
+                <h4 class="timeline-marker-title">Cybersecurity Intern</h4>
+                <p class="timeline-marker-institution">Security Operations Center — India</p>
+              </div>
+
+              <div class="timeline-milestone-marker" data-index="1">
+                <div class="timeline-marker-node"></div>
+                <div class="timeline-marker-year">2022 — 2026</div>
+                <h4 class="timeline-marker-title">B.Tech — CSE (Cybersecurity)</h4>
+                <p class="timeline-marker-institution">Rajadhani Institute of Technology, Thiruvananthapuram, IN</p>
+              </div>
+
+            </div>
+
+            <!-- Detailed Content Card -->
+            <div class="timeline-detail-panel" id="timelineDetailCard">
+              <div class="timeline-detail-header">
+                <h3 class="timeline-detail-role" id="timelineDetailRole">Cybersecurity Intern</h3>
+                <div class="timeline-detail-meta" id="timelineDetailMeta">2024 · Maharashtra, India</div>
+              </div>
+              <ul class="timeline-bullets-list" id="timelineDetailBullets">
+                <!-- Injected via JS -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+
+    <!-- ────────────────────────────────────────────────────────
+         VIEW: PROJECTS
+         ──────────────────────────────────────────────────────── -->
+    <div id="projects-view" class="view-panel">
+      
+      <section class="section projects-view-wrapper">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-tag">Case Studies</div>
+            <h2 class="section-title">Security Toolkits & Engineering Projects</h2>
+            <p class="section-subtitle">Comprehensive collection of open-source security utilities, platforms, and applications.</p>
+          </div>
+
+          <div class="projects-toolbar">
+            <div class="projects-header-stats" id="projectsHeaderStats">
+              Showing 9 Cybersecurity & Development projects
+            </div>
+            
+            <div class="projects-filter-group">
+              <button class="projects-filter-btn active" data-filter="all">All Projects</button>
+              <button class="projects-filter-btn" data-filter="cy">Cybersecurity</button>
+              <button class="projects-filter-btn" data-filter="dev">Development</button>
+              <button class="projects-filter-btn" data-filter="research">Research</button>
+            </div>
+
+            <div class="projects-search-field-box">
+              <svg class="projects-search-icon-svg" viewBox="0 0 24 24">
+                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+              </svg>
+              <input type="text" id="projectSearchInput" placeholder="Search project keywords..." aria-label="Search Projects Input">
+            </div>
+          </div>
+
+          <div class="projects-cards-container" id="projectsGrid">
+            <!-- Project Cards are dynamically updated, but we render static skeletons to keep the SEO content crawling -->
+            <!-- SentinelDock -->
+            <div class="premium-card project-showcase-card" data-id="sentineldock" data-category="cy">
+              <div>
+                <div class="project-card-top-row">
+                  <span class="badge badge-emerald">Active</span>
+                  <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted);">CYBER / DEVSECOPS</span>
+                </div>
+                <h3 class="project-heading-name project-title">SentinelDock</h3>
+                <p class="project-summary-text project-desc">Container security toolkit integrating Trivy vulnerability scanning and real-time Docker runtime monitoring to secure container environments against vulnerability exploits.</p>
+                <div class="project-chips-wrapper">
+                  <span class="project-chip-tag">Python</span>
+                  <span class="project-chip-tag">Docker</span>
+                  <span class="project-chip-tag">Trivy</span>
+                  <span class="project-chip-tag">Flask</span>
+                </div>
+              </div>
+              <div class="project-card-bottom-row">
+                <span class="project-case-study-label">
+                  View Case Study
+                  <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Project-X -->
+            <div class="premium-card project-showcase-card" data-id="project-x" data-category="cy">
+              <div>
+                <div class="project-card-top-row">
+                  <span class="badge badge-cyan">Open Source</span>
+                  <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted);">CTF / PLATFORM</span>
+                </div>
+                <h3 class="project-heading-name project-title">Project-X</h3>
+                <p class="project-summary-text project-desc">Next-generation cybersecurity and CTF platform designed for ethical hackers with seamless challenge management, scoreboards, and automated lab environments.</p>
+                <div class="project-chips-wrapper">
+                  <span class="project-chip-tag">React</span>
+                  <span class="project-chip-tag">Node.js</span>
+                  <span class="project-chip-tag">Docker</span>
+                  <span class="project-chip-tag">MongoDB</span>
+                </div>
+              </div>
+              <div class="project-card-bottom-row">
+                <span class="project-case-study-label">
+                  View Case Study
+                  <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- TICS -->
+            <div class="premium-card project-showcase-card" data-id="tics" data-category="research">
+              <div>
+                <div class="project-card-top-row">
+                  <span class="badge badge-emerald">Research</span>
+                  <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted);">VERSION CONTROL</span>
+                </div>
+                <h3 class="project-heading-name project-title">TICS (Tronics)</h3>
+                <p class="project-summary-text project-desc">Minimal version control system written in C inspired by Git, supporting tracking of code, IoT device telemetry data, and hardware CAD files.</p>
+                <div class="project-chips-wrapper">
+                  <span class="project-chip-tag">C</span>
+                  <span class="project-chip-tag">POSIX API</span>
+                  <span class="project-chip-tag">SHA-256</span>
+                  <span class="project-chip-tag">Linux</span>
+                </div>
+              </div>
+              <div class="project-card-bottom-row">
+                <span class="project-case-study-label">
+                  View Case Study
+                  <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Synq -->
+            <div class="premium-card project-showcase-card" data-id="synq" data-category="dev">
+              <div>
+                <div class="project-card-top-row">
+                  <span class="badge badge-cyan">Production</span>
+                  <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted);">NETWORKING / COLLAB</span>
+                </div>
+                <h3 class="project-heading-name project-title">Synq</h3>
+                <p class="project-summary-text project-desc">Collaboration platform combining concepts of GitHub, LinkedIn, and Discord to connect tech inventors, investors, and innovative builders.</p>
+                <div class="project-chips-wrapper">
+                  <span class="project-chip-tag">React</span>
+                  <span class="project-chip-tag">Express</span>
+                  <span class="project-chip-tag">PostgreSQL</span>
+                  <span class="project-chip-tag">Socket.io</span>
+                </div>
+              </div>
+              <div class="project-card-bottom-row">
+                <span class="project-case-study-label">
+                  View Case Study
+                  <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Phishing Detector -->
+            <div class="premium-card project-showcase-card" data-id="phishing-detector" data-category="cy">
+              <div>
+                <div class="project-card-top-row">
+                  <span class="badge badge-emerald">Active</span>
+                  <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted);">AI / THREAT DEFENSE</span>
+                </div>
+                <h3 class="project-heading-name project-title">Phishing Email Detector</h3>
+                <p class="project-summary-text project-desc">Machine learning based phishing detection system capable of inspecting email header parameters, URL domains, and body semantics to identify malicious emails.</p>
+                <div class="project-chips-wrapper">
+                  <span class="project-chip-tag">Python</span>
+                  <span class="project-chip-tag">Scikit-Learn</span>
+                  <span class="project-chip-tag">TF-IDF</span>
+                  <span class="project-chip-tag">Flask</span>
+                </div>
+              </div>
+              <div class="project-card-bottom-row">
+                <span class="project-case-study-label">
+                  View Case Study
+                  <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- SecureBallot -->
+            <div class="premium-card project-showcase-card" data-id="secureballot" data-category="research">
+              <div>
+                <div class="project-card-top-row">
+                  <span class="badge badge-cyan">Research</span>
+                  <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted);">BLOCKCHAIN / SECURITY</span>
+                </div>
+                <h3 class="project-heading-name project-title">SecureBallot</h3>
+                <p class="project-summary-text project-desc">Blockchain-based digital voting system ensuring election transparency, immutable audit logs, and secure cryptographic vote verification.</p>
+                <div class="project-chips-wrapper">
+                  <span class="project-chip-tag">Solidity</span>
+                  <span class="project-chip-tag">Ethereum</span>
+                  <span class="project-chip-tag">Web3.js</span>
+                </div>
+              </div>
+              <div class="project-card-bottom-row">
+                <span class="project-case-study-label">
+                  View Case Study
+                  <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Vaultify -->
+            <div class="premium-card project-showcase-card" data-id="vaultify" data-category="cy">
+              <div>
+                <div class="project-card-top-row">
+                  <span class="badge badge-emerald">Completed</span>
+                  <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted);">ENCRYPTION / JAVA</span>
+                </div>
+                <h3 class="project-heading-name project-title">Vaultify — Password Manager</h3>
+                <p class="project-summary-text project-desc">Secure Java desktop password manager using PBKDF2 hashing with salt, featuring a Swing GUI, AES encryption, and master secret recovery.</p>
+                <div class="project-chips-wrapper">
+                  <span class="project-chip-tag">Java</span>
+                  <span class="project-chip-tag">Swing</span>
+                  <span class="project-chip-tag">PBKDF2</span>
+                  <span class="project-chip-tag">AES-256</span>
+                </div>
+              </div>
+              <div class="project-card-bottom-row">
+                <span class="project-case-study-label">
+                  View Case Study
+                  <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Network Packet Monitor -->
+            <div class="premium-card project-showcase-card" data-id="packet-monitor" data-category="cy">
+              <div>
+                <div class="project-card-top-row">
+                  <span class="badge badge-cyan">Completed</span>
+                  <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted);">NETWORK / ANALYSIS</span>
+                </div>
+                <h3 class="project-heading-name project-title">Network Packet Monitor</h3>
+                <p class="project-summary-text project-desc">GUI-based network traffic analyzer built with Python, PyShark, and Tkinter for real-time packet capture, protocol breakdown, and payload inspection.</p>
+                <div class="project-chips-wrapper">
+                  <span class="project-chip-tag">Python</span>
+                  <span class="project-chip-tag">PyShark</span>
+                  <span class="project-chip-tag">Tkinter</span>
+                  <span class="project-chip-tag">Wireshark</span>
+                </div>
+              </div>
+              <div class="project-card-bottom-row">
+                <span class="project-case-study-label">
+                  View Case Study
+                  <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- URL Security Analyzer -->
+            <div class="premium-card project-showcase-card" data-id="url-analyzer" data-category="cy">
+              <div>
+                <div class="project-card-top-row">
+                  <span class="badge badge-emerald">Active</span>
+                  <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted);">WEB SECURITY / REACT</span>
+                </div>
+                <h3 class="project-heading-name project-title">URL Security Analyzer</h3>
+                <p class="project-summary-text project-desc">Security status checker for any target website, built using React and Flask backend to detect malware domains, SSL flaws, and malicious redirects.</p>
+                <div class="project-chips-wrapper">
+                  <span class="project-chip-tag">React</span>
+                  <span class="project-chip-tag">Flask</span>
+                  <span class="project-chip-tag">REST API</span>
+                </div>
+              </div>
+              <div class="project-card-bottom-row">
+                <span class="project-case-study-label">
+                  View Case Study
+                  <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+
+    <!-- ────────────────────────────────────────────────────────
+         VIEW: CTF ARENA
+         ──────────────────────────────────────────────────────── -->
+    <div id="ctf-view" class="view-panel">
+      
+      <section class="section ctf-view-wrapper">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-tag">Interactive Labs</div>
+            <h2 class="section-title">Can You Hack The Vault?</h2>
+            <p class="section-subtitle">Solve 3 levels of payload decodes, cryptographic hash inspection, and security header checks to unlock your badge.</p>
+          </div>
+
+          <!-- CTF Arena Card Console -->
+          <div class="ctf-vault-card" id="ctfChallengeCard">
+            <div class="ctf-header-bar">
+              <span id="ctfStageNumber" class="badge badge-cyan">STAGE 1 / 3</span>
+              <div class="ctf-vault-status-indicator">VAULT_STATUS: <span>LOCKED</span></div>
+              <button id="ctfHintBtn" class="btn btn-secondary" style="padding:0.4rem 0.8rem; font-size:0.75rem;">💡 Need Hint?</button>
+            </div>
+
+            <p class="ctf-prompt-text" id="ctfPromptText">Intercepted base64 payload. Decode it to reveal the secret access token.</p>
+            
+            <div class="ctf-terminal-challenge-box">
+              <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">INTERCEPTED PAYLOAD:</div>
+              <div id="ctfCodeSnippet" class="ctf-code-display">U0VDUkVUX1RPS0VOXzIwMjY=</div>
+            </div>
+
+            <!-- Hint Dropdown Container -->
+            <div id="ctfHintBox" class="ctf-hint-dropdown">
+              <!-- Injected dynamically -->
+            </div>
+
+            <div class="ctf-vault-form-row">
+              <input type="text" id="ctfAnswerInput" class="ctf-vault-input" placeholder="Enter decrypted token value here..." autocomplete="off" aria-label="CTF Token Answer Input">
+              <button id="ctfSubmitBtn" class="btn btn-primary">Transmit Decrypted Key</button>
+            </div>
+
+            <div id="ctfFeedback" class="ctf-feedback-log"></div>
+          </div>
+
+          <!-- CTF Success Victory Screen -->
+          <div class="ctf-vault-card ctf-victory-wrapper" id="ctfVictoryCard">
+            <div class="ctf-badge-container">
+              <div class="ctf-badge-glow-ring"></div>
+              <div class="ctf-badge-inner-glow">
+                <span class="ctf-badge-logo">🏆</span>
+                <span class="ctf-badge-label">Elite Visitor</span>
+              </div>
+            </div>
+
+            <h2 style="font-family:var(--font-display); font-size:2.2rem; font-weight:800; color:var(--accent-emerald); margin-bottom:1rem;">CONGRATULATIONS ELITE VISITOR!</h2>
+            <p style="color:var(--text-secondary); font-size:1.05rem; max-width:600px; margin:0 auto 2.5rem; line-height:1.75;">You successfully cracked all 3 CTF challenges in Hafiz Shamnad's Cyber Security Vault. Your digital security badge is activated.</p>
+
+            <a href="#/contact" class="btn btn-primary">Connect With Hafiz Shamnad</a>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+
+    <!-- ────────────────────────────────────────────────────────
+         VIEW: CONTACT
+         ──────────────────────────────────────────────────────── -->
+    <div id="contact-view" class="view-panel">
+      
+      <section class="section contact-view-wrapper">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-tag">Inquire</div>
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Open for cybersecurity audits, DevSecOps pipeline engineering, custom tools, and full-time roles.</p>
+          </div>
+
+          <div class="contact-details-grid">
+            
+            <div class="contact-channels-box">
+              <h3 style="font-family: var(--font-display); font-size:1.5rem; font-weight:800; margin-bottom:0.5rem;">Communication Channels</h3>
+              <p style="color:var(--text-secondary); font-size:0.95rem; line-height:1.7;">Whether you need a comprehensive penetration test, DevSecOps security automation, or wish to discuss technical collaboration, establish connection:</p>
+              
+              <div class="contact-channel-item">
+                <div class="channel-icon-container">✉️</div>
+                <div>
+                  <div class="channel-text-label">Direct Email</div>
+                  <div class="channel-text-value">
+                    <a href="mailto:connectme.hafiz@gmail.com">connectme.hafiz@gmail.com</a>
+                    <button class="copy-email-btn" id="copyEmailBtn" title="Copy Email address to clipboard">Copy</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-channel-item">
+                <div class="channel-icon-container">📱</div>
+                <div>
+                  <div class="channel-text-label">Phone & WhatsApp</div>
+                  <div class="channel-text-value">+91 81295 37699</div>
+                </div>
+              </div>
+
+              <div class="contact-channel-item">
+                <div class="channel-icon-container">📍</div>
+                <div>
+                  <div class="channel-text-label">Location & Timezone</div>
+                  <div class="channel-text-value">India (IST / UTC +5:30)</div>
+                </div>
+              </div>
+
+              <div class="contact-social-row">
+                <a href="https://github.com/Hafiz-shamnad" target="_blank" rel="noopener" class="contact-social-btn" title="GitHub">
+                  <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/hafiz-shamnad" target="_blank" rel="noopener" class="contact-social-btn" title="LinkedIn">
+                  <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
+                <a href="https://x.com/hafiz_shamnad" target="_blank" rel="noopener" class="contact-social-btn" title="X / Twitter">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/hafizzz.shd" target="_blank" rel="noopener" class="contact-social-btn" title="Instagram">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="premium-card" style="padding: 2.5rem 3rem;">
+              <h3 style="font-family: var(--font-display); font-size:1.4rem; font-weight:800; margin-bottom:1.5rem;">Send Inquiry Message</h3>
+              <form id="contactForm" novalidate>
+                <div class="form-inputs-row-2">
+                  <div class="form-input-container">
+                    <input type="text" id="contactName" class="contact-text-input" placeholder="Your Name *" required autocomplete="name">
+                  </div>
+                  <div class="form-input-container">
+                    <input type="email" id="contactEmail" class="contact-text-input" placeholder="Your Email *" required autocomplete="email">
+                  </div>
+                </div>
+                
+                <div class="form-input-container">
+                  <input type="text" id="contactSubject" class="contact-text-input" placeholder="Subject / Project Title">
+                </div>
+
+                <div class="form-input-container">
+                  <select id="contactInquiryType" class="contact-text-input" aria-label="Inquiry Type Select">
+                    <option value="audit">Penetration Testing / Security Audit</option>
+                    <option value="devsecops">DevSecOps & CI/CD Pipeline Security</option>
+                    <option value="tooling">Custom Security Tool Engineering</option>
+                    <option value="hiring">Full-Time / Contract Position</option>
+                    <option value="other">General Inquiry</option>
+                  </select>
+                </div>
+
+                <div class="form-input-container">
+                  <textarea id="contactMessage" class="contact-text-input" placeholder="Write your message or project requirements here... *" required></textarea>
+                </div>
+
+                <button type="submit" id="contactSubmitBtn" class="btn btn-primary" style="width:100%;">Transmit Message</button>
+                <div id="formToast" class="ctf-feedback-log"></div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ ACCORDION -->
+      <section class="section faqs-section-wrapper" style="border-top:1px solid var(--border-muted);">
+        <div class="container">
+          <div class="section-header" style="text-align:center;">
+            <div class="section-tag" style="justify-content:center;">Audit Framework</div>
+            <h2 class="section-title">Client & Recruiter FAQ</h2>
+            <p class="section-subtitle" style="margin:0.5rem auto 0;">Quick answers regarding consulting workflow, audit deliverables, and security practices.</p>
+          </div>
+
+          <div class="accordion-wrapper">
+            
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <h3 class="accordion-question-text">What deliverables are provided after a security audit?</h3>
+                <span class="accordion-icon-spin">+</span>
+              </div>
+              <div class="accordion-body-content">
+                You receive an executive summary, detailed technical vulnerability report with CVSS risk scores, proof-of-concept steps, and clear remediation guidance for your engineering team.
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <h3 class="accordion-question-text">How are DevSecOps pipeline controls implemented?</h3>
+                <span class="accordion-icon-spin">+</span>
+              </div>
+              <div class="accordion-body-content">
+                We integrate non-blocking automated SAST, DAST, dependency SCA, and container security scanners (such as Trivy & SentinelDock) directly into GitHub Actions or GitLab CI/CD pipelines.
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <h3 class="accordion-question-text">Are you available for remote work and contract roles?</h3>
+                <span class="accordion-icon-spin">+</span>
+              </div>
+              <div class="accordion-body-content">
+                Yes, available for remote security consulting projects, pentesting assessments, and full-time DevSecOps / Cybersecurity engineering positions globally.
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- GLOBAL SLIDE-OUT CASE STUDY DRAWER -->
+  <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <div id="projectDrawer" class="project-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawerProjectTitle">
+    <button id="drawerCloseBtn" class="drawer-close-btn" aria-label="Close Case Study Detail Panel">
+      <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      Close Details
+    </button>
+    <div class="drawer-content-box">
+      <div class="drawer-meta-header">
+        <span id="drawerProjectCategory" class="badge badge-emerald">Category</span>
+        <h2 id="drawerProjectTitle" class="drawer-project-title">Project Title</h2>
+      </div>
+      
+      <div class="drawer-subtitle-section">Project Overview</div>
+      <p id="drawerProjectDescription" class="drawer-text-body">Detailed description of this project...</p>
+      
+      <div class="drawer-subtitle-section">Key Contributions & Architecture</div>
+      <p id="drawerProjectArchitecture" class="drawer-text-body">Architecture details and contributions...</p>
+
+      <div class="drawer-subtitle-section">Ecosystem & Technologies</div>
+      <div id="drawerProjectTechStack" class="drawer-tech-grid">
+        <!-- chips -->
+      </div>
+      
+      <div style="margin-top:3rem; display:flex; gap:1rem;">
+        <a id="drawerGithubLink" href="#" target="_blank" rel="noopener" class="btn btn-primary">Explore Repository</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner-box">
+        <p class="footer-text-label">© 2026 <span>Hafiz Shamnad</span> — Cybersecurity Researcher & DevSecOps Engineer</p>
+        <div class="footer-links-list">
+          <a href="https://github.com/Hafiz-shamnad" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/hafiz-shamnad" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://x.com/hafiz_shamnad" target="_blank" rel="noopener">X / Twitter</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
