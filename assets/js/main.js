@@ -413,12 +413,11 @@
       
       projects: `[ENGINEERING ARCHIVES]<br>
       1. <span style="color:var(--accent-emerald)">SentinelDock</span> — Container Security Scan & Audit Controls Tool<br>
-      2. <span style="color:var(--accent-emerald)">Project-X</span> — Next-Gen CTF & Security Sandbox Platform<br>
+      2. <span style="color:var(--accent-emerald)">0xArena</span> — Next-Gen CTF & Security Sandbox Platform<br>
       3. <span style="color:var(--accent-emerald)">TICS (Tronics)</span> — Git-inspired VCS written in C<br>
       4. <span style="color:var(--accent-emerald)">Phishing Detector</span> — AI/ML semantic email threat classifier`,
       
       certs: `[VERIFIED CREDENTIALS]<br>
-      - <span style="color:var(--accent-emerald)">CEH v13 AI</span> (EC-Council, 2026)<br>
       - <span style="color:var(--accent-emerald)">Certified Penetration Tester (CPT)</span> (Red Team Hackers Academy, 2025)<br>
       - <span style="color:var(--accent-emerald)">Google Cybersecurity Professional</span> (Google, 2024)`
     };
@@ -612,8 +611,8 @@
       techStack: ["Python", "Docker API", "Trivy Engine", "Flask API", "Bash CLI"],
       github: "https://github.com/Hafiz-shamnad"
     },
-    "project-x": {
-      title: "Project-X — Next-Gen CTF Platform",
+    "0xarena": {
+      title: "0xArena — Next-Gen CTF Platform",
       category: "Platform · CTF Sandbox",
       description: "A specialized CTF platform engineered to run web security labs. It features sandboxed attack containers, a live dashboard, and automated flag verification.",
       architecture: "Deploying user instances dynamically inside isolated subnets, the system verifies flags cryptographic hashes to block cheating vectors, logging telemetry for analysis.",
