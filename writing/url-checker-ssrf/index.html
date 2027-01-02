@@ -21,10 +21,10 @@
 <nav id="nav" aria-label="Main"><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/#record">CTF record</a><a href="/#experience">Experience</a><a href="/writing/" aria-current="page">Writing</a><a href="/#contact">Contact</a></nav></header>
 <main id="main">
 <article class="post"><h1>A URL checker that can’t be turned on its own network</h1><p class="lead">Any tool that opens an address you type can be pointed at the systems behind it. Here is how mine refuses.</p><p class="quiet"><time datetime="2027-01-02">2 January 2027</time>, 2 minute read</p>
-<div class="body"><p>URL Analyzer takes a web address, visits it, and reports whether it looks safe. That means my server opens whatever address a stranger types.</p>
+<div class="body"><p>LinkIntel takes a web address, visits it, and reports whether it looks safe. That means my server opens whatever address a stranger types.</p>
 <p>Now imagine the stranger types <code>http://127.0.0.1:8080</code>, or <code>http://169.254.169.254</code>, the address where cloud servers can read their own settings and sometimes their credentials. The request comes from inside the network, so firewalls let it through. This is server-side request forgery, or SSRF.</p>
 <h2>Check the address, not the text</h2>
-<p>Blocking words such as &quot;localhost&quot; doesn’t work. Anyone can register a normal-looking domain that points to <code>127.0.0.1</code>. What matters is where the name leads, so URL Analyzer looks it up first:</p>
+<p>Blocking words such as &quot;localhost&quot; doesn’t work. Anyone can register a normal-looking domain that points to <code>127.0.0.1</code>. What matters is where the name leads, so LinkIntel looks it up first:</p>
 <pre tabindex="0"><code class="language-python">found = {entry[4][0] for entry in socket.getaddrinfo(host, port)}
 for ip in map(ipaddress.ip_address, found):
     if not ip.is_global:
@@ -46,9 +46,9 @@ for ip in map(ipaddress.ip_address, found):
 <p>My first version looked the name up once for the check and again for the request. Someone who controls the domain could give a public address the first time and a private one the second. This is called DNS rebinding.</p>
 <p>That is why <code>check_public</code> now returns the address it approved, and <code>request</code> connects to exactly that one instead of looking the name up again. The certificate is still checked against the website’s name, so HTTPS works as usual.</p>
 <p>If you run a tool like this for other people, still put it on a network that can’t reach anything private. One check can have a bug. Two rarely have the same one.</p>
-<p>The code is in <code>security_check.py</code> in the <a href="https://github.com/Hafiz-shamnad/URL-Analyzer">URL Analyzer repository</a>.</p>
+<p>The code is in <code>security_check.py</code> in the <a href="https://github.com/Hafiz-shamnad/LinkIntel">LinkIntel repository</a>.</p>
 </div>
-<p class="body">Project: <a href="/projects/url-analyzer/">URL Analyzer</a></p>
+<p class="body">Project: <a href="/projects/linkintel/">LinkIntel</a></p>
 <a class="next" href="/writing/accuracy-is-not-enough/"><span class="hand">Read next</span><strong>96.5% accurate, and most warnings would still be wrong</strong></a></article>
 </main>
 <footer><p>Hafiz Shamnad, Bengaluru, India</p><p><a href="https://github.com/Hafiz-shamnad">GitHub</a> <a href="https://www.linkedin.com/in/hafiz-shamnad">LinkedIn</a> <a href="https://x.com/hafiz_shamnad">X</a> <a href="https://www.instagram.com/hafizzz.shd">Instagram</a> <a href="/feed.xml">RSS</a></p></footer>

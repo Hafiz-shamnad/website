@@ -20,6 +20,11 @@
       "source": "/projects.html",
       "destination": "/projects/",
       "permanent": false
+    },
+    {
+      "source": "/projects/url-analyzer/",
+      "destination": "/projects/linkintel/",
+      "permanent": true
     }
   ],
   "headers": [
