@@ -30,6 +30,11 @@
       "source": "/projects/phishing-detector/",
       "destination": "/projects/trustgrid/",
       "permanent": true
+    },
+    {
+      "source": "/projects/secure-file-manager/",
+      "destination": "/projects/fortix/",
+      "permanent": true
     }
   ],
   "headers": [

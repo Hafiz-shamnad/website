@@ -31,9 +31,9 @@
 <li><strong>Deliberate slowness.</strong> PBKDF2 repeats the work 600,000 times. You don’t notice it once. Someone trying a billion guesses does.</li>
 <li><strong>A constant-time comparison.</strong> The check takes the same time however close the guess is, so timing gives nothing away.</li>
 </ul>
-<h2>Secure File Manager needs the file back</h2>
-<p>A stored file is different. You want the original, so hashing is no use. Secure File Manager encrypts files with Fernet, which combines AES with a signature. The signature means a file that was changed on disk is refused instead of being opened.</p>
-<p>The cost is a key. Whoever holds it can read everything, and if it is lost, so are the files. That is why the key comes from the environment and never sits in the code.</p>
+<h2>FORTIX needs the file back</h2>
+<p>A stored file is different. You want the original, so hashing is no use. FORTIX encrypts files with AES-256-GCM, which also proves that nothing was altered. A file that was changed on disk is refused instead of being opened.</p>
+<p>The cost is a key. Whoever holds it can read everything, and if it is lost, so are the files. So FORTIX keeps its key wrapped: your password unlocks it through scrypt, which makes each guess slow. A recovery key, shown once, is the only other way in.</p>
 <h2>The rule I use</h2>
 <p>Ask whether you will ever need the original again.</p>
 <ul>
@@ -41,7 +41,7 @@
 <li><strong>Yes, I need it back:</strong> encrypt it, and plan where the key lives.</li>
 </ul>
 <p>A password manager is the second kind, since it has to show your passwords to you. Vaultify is not one, and its README says so.</p>
-<p>Both are on GitHub: <a href="https://github.com/Hafiz-shamnad/Vaultify">Vaultify</a> and <a href="https://github.com/Hafiz-shamnad/Secure-file-manager">Secure File Manager</a>.</p>
+<p>Both are on GitHub: <a href="https://github.com/Hafiz-shamnad/Vaultify">Vaultify</a> and <a href="https://github.com/Hafiz-shamnad/FORTIX">FORTIX</a>.</p>
 </div>
 <p class="body">Project: <a href="/projects/vaultify/">Vaultify</a></p>
 <a class="next" href="/writing/stop-flag-guessing/"><span class="hand">Read next</span><strong>How 0xArena stops people guessing flags</strong></a></article>

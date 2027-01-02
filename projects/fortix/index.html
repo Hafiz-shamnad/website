@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORTIX, a project by Hafiz Shamnad</title>
+<meta name="description" content="An encrypted vault for your files. It hides their contents and names, and notices if anything on the disk was changed.">
+<link rel="canonical" href="https://hafiz-shamnad.vercel.app/projects/fortix/">
+<meta property="og:type" content="article"><meta property="og:title" content="FORTIX, a project by Hafiz Shamnad"><meta property="og:description" content="An encrypted vault for your files. It hides their contents and names, and notices if anything on the disk was changed."><meta property="og:url" content="https://hafiz-shamnad.vercel.app/projects/fortix/"><meta property="og:image" content="https://hafiz-shamnad.vercel.app/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Writing by Hafiz Shamnad" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6a4681e9">
+<script type="module" src="/assets/site.js?v=756d6d0d"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="mark" href="/">Hafiz Shamnad</a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="/#about">About</a><a href="/projects/" aria-current="page">Projects</a><a href="/#record">CTF record</a><a href="/#experience">Experience</a><a href="/writing/">Writing</a><a href="/#contact">Contact</a></nav></header>
+<main id="main">
+<article class="project"><h1 class="big">FORTIX</h1>
+<div class="cols"><p class="lead">An encrypted vault for your files. It hides their contents and names, and notices if anything on the disk was changed.</p><dl class="facts"><div><dt>Built with</dt><dd>Python, Flask, AES-256-GCM, scrypt</dd></div><div><dt>Code</dt><dd><a href="https://github.com/Hafiz-shamnad/FORTIX">View on GitHub</a></dd></div></dl></div>
+<figure class="wide"><img src="/assets/img/fortix.webp" alt="The FORTIX overview: files added and downloaded, file health, what is stored and sign-ins" width="1400" height="972" loading="lazy"></figure>
+<div class="body"><h2>Why I built it</h2><p>My first version encrypted stored files, but larger uploads were written unencrypted to a temporary folder first. I rebuilt it so that no readable copy reaches the disk.</p><h2>How it works</h2><dl class="parts"><div><dt>Encrypted on arrival</dt><dd>Each file gets its own key and is encrypted in 1 MB parts while it uploads.</dd></div><div><dt>Tamper check</dt><dd>Changed, shortened, swapped or missing files are found before you open them.</dd></div><div><dt>Password and recovery</dt><dd>The password unlocks the vault’s key through scrypt and is never stored. A recovery key, shown once, covers a forgotten password.</dd></div><div><dt>Slows down guessing</dt><dd>After five wrong passwords it makes you wait, longer each time. It also locks after 15 minutes without use.</dd></div><div><dt>Tested</dt><dd>50 tests cover damaged files, locked pages, wrong passwords and requests from other websites.</dd></div></dl></div>
+<div class="shots n2"><figure><img src="/assets/img/fortix-files.webp" alt="Stored files, sorted and filtered by kind" width="1400" height="972" loading="lazy"><figcaption>Stored files, sorted and filtered by kind</figcaption></figure><figure><img src="/assets/img/fortix-security.webp" alt="A file in FORTIX, and what someone would find on the disk" width="1400" height="972" loading="lazy"><figcaption>A file in FORTIX, and what someone would find on the disk</figcaption></figure></div>
+<div class="body"><h2>Limits</h2><p>One person per vault. While it is unlocked, the key is in memory, so it can’t protect you from malware on the same computer.</p><p class="quiet">The files in the screenshots are made up.</p><p>I wrote about this: <a href="/writing/cant-show-your-password/">Why a good app can’t show you your password</a></p></div>
+<a class="next" href="/projects/vaultify/"><span class="hand">Next project</span><strong>Vaultify</strong></a></article>
+</main>
+<footer><p>Hafiz Shamnad, Bengaluru, India</p><p><a href="https://github.com/Hafiz-shamnad">GitHub</a> <a href="https://www.linkedin.com/in/hafiz-shamnad">LinkedIn</a> <a href="https://x.com/hafiz_shamnad">X</a> <a href="https://www.instagram.com/hafizzz.shd">Instagram</a> <a href="/feed.xml">RSS</a></p></footer>
+</body>
+</html>
