@@ -11,7 +11,7 @@
 <link rel="icon" href="/assets/img/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Writing by Hafiz Shamnad" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=8e88d78d">
+<link rel="stylesheet" href="/assets/site.css?v=6a4681e9">
 <script type="module" src="/assets/site.js?v=756d6d0d"></script>
 </head>
 <body class="inner">
@@ -22,9 +22,9 @@
 <main id="main">
 <article class="project"><h1 class="big">Sentinel Dock</h1>
 <div class="cols"><p class="lead">A dashboard that scans Docker images for known vulnerabilities and watches running containers.</p><dl class="facts"><div><dt>Built with</dt><dd>Python, Flask, Docker, Trivy</dd></div><div><dt>Year</dt><dd>2025</dd></div><div><dt>Code</dt><dd><a href="https://github.com/Hafiz-shamnad/SentinelDock">View on GitHub</a></dd></div></dl></div>
-<figure class="wide"><img src="/assets/img/sentineldock.webp" alt="Sentinel Dock dashboard with container stats and a high CPU alert" width="1400" height="729" loading="lazy"></figure>
+<figure class="wide"><img src="/assets/img/sentineldock.webp" alt="Sentinel Dock dashboard with CPU and memory charts, logs and controls for each container" width="1400" height="729" loading="lazy"></figure>
 <div class="body"><h2>Why I built it</h2><p>Scanning an image and watching the container it becomes are usually two separate tools. Sentinel Dock puts both on one page.</p><h2>How it works</h2><dl class="parts"><div><dt>Image scans</dt><dd>Trivy lists each CVE with its severity and the version that fixes it.</dd></div><div><dt>Live monitoring</dt><dd>CPU, memory, network and disk use refresh every five seconds, with an alert when a container passes the limit you set.</dd></div><div><dt>PDF reports</dt><dd>Findings include descriptions, scores and references from the National Vulnerability Database.</dd></div><div><dt>Locked down</dt><dd>Login needs a password and a one-time code. Container and image names are checked before they reach a command, which blocks shell injection.</dd></div></dl></div>
-<div class="shots n1"><figure><img src="/assets/img/sentineldock-report.webp" alt="PDF vulnerability report" width="900" height="1164" loading="lazy"><figcaption>PDF vulnerability report</figcaption></figure></div>
+<div class="shots n3"><figure><img src="/assets/img/sentineldock-scan.webp" alt="A scan of an old nginx image: 996 known vulnerabilities, and which ones have a fix" width="1400" height="831" loading="lazy"><figcaption>A scan of an old nginx image: 996 known vulnerabilities, and which ones have a fix</figcaption></figure><figure><img src="/assets/img/sentineldock-overview.webp" alt="Totals, recent alerts and image checks below the charts" width="1400" height="831" loading="lazy"><figcaption>Totals, recent alerts and image checks below the charts</figcaption></figure><figure><img src="/assets/img/sentineldock-report.webp" alt="PDF vulnerability report" width="900" height="1164" loading="lazy"><figcaption>PDF vulnerability report</figcaption></figure></div>
 <div class="body"><h2>Limits</h2><p>It works with one Docker host at a time, and needs a production server with HTTPS in front before it is used beyond your own machine.</p><p class="quiet">The screenshots use sample containers.</p></div>
 <a class="next" href="/projects/kerberos/"><span class="hand">Next project</span><strong>Kerberos in Java</strong></a></article>
 </main>
