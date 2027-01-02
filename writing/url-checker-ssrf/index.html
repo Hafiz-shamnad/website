@@ -21,29 +21,31 @@
 <nav id="nav" aria-label="Main"><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/#record">CTF record</a><a href="/#experience">Experience</a><a href="/writing/" aria-current="page">Writing</a><a href="/#contact">Contact</a></nav></header>
 <main id="main">
 <article class="post"><h1>A URL checker that can’t be turned on its own network</h1><p class="lead">Any tool that opens an address you type can be pointed at the systems behind it. Here is how mine refuses.</p><p class="quiet"><time datetime="2027-01-02">2 January 2027</time>, 2 minute read</p>
-<div class="body"><p>URL Analyzer takes a web address, visits it, and reports whether the site uses HTTPS and sends the right security headers. That means my server opens whatever address a stranger types.</p>
+<div class="body"><p>URL Analyzer takes a web address, visits it, and reports whether it looks safe. That means my server opens whatever address a stranger types.</p>
 <p>Now imagine the stranger types <code>http://127.0.0.1:8080</code>, or <code>http://169.254.169.254</code>, the address where cloud servers can read their own settings and sometimes their credentials. The request comes from inside the network, so firewalls let it through. This is server-side request forgery, or SSRF.</p>
 <h2>Check the address, not the text</h2>
 <p>Blocking words such as &quot;localhost&quot; doesn’t work. Anyone can register a normal-looking domain that points to <code>127.0.0.1</code>. What matters is where the name leads, so URL Analyzer looks it up first:</p>
-<pre tabindex="0"><code class="language-python">found = socket.getaddrinfo(parts.hostname, None)
-if not all(ipaddress.ip_address(entry[4][0].split(&#39;%&#39;)[0]).is_global
-           for entry in found):
-    raise InvalidURL(&#39;Private and local addresses are not allowed&#39;)
+<pre tabindex="0"><code class="language-python">found = {entry[4][0] for entry in socket.getaddrinfo(host, port)}
+for ip in map(ipaddress.ip_address, found):
+    if not ip.is_global:
+        raise InvalidURL(&#39;Private and local addresses are not allowed&#39;)
 </code></pre>
-<p>Two details matter here. <code>is_global</code> allows only public addresses, which is safer than listing the bad ones and forgetting a range. And <code>all</code> checks every address the name has, because a name can have several.</p>
+<p>Two details matter here. <code>is_global</code> allows only public addresses, which is safer than listing the bad ones and forgetting a range. And the loop checks every address the name has, because a name can have several.</p>
 <h2>Redirects get a second chance to trick you</h2>
 <p>Suppose the address passes. The public site can still answer with &quot;go to <code>http://127.0.0.1</code>&quot;, and most HTTP libraries follow that without asking.</p>
 <p>So automatic redirects are off. The tool follows them by hand and runs the same check every time:</p>
 <pre tabindex="0"><code class="language-python">for _ in range(MAX_REDIRECTS + 1):
-    check_public(url)
-    with requests.get(url, timeout=TIMEOUT, allow_redirects=False, stream=True) as response:
-        if not response.is_redirect:
-            return response
-        url = urljoin(url, response.headers[&#39;Location&#39;])
+    ip = check_public(url)
+    response, body = request(url, ip)
+    location = response.get_redirect_location()
+    if not location:
+        return response, body
+    url = urljoin(url, location)
 </code></pre>
-<h2>The gap that remains</h2>
-<p>The name is looked up once for the check and again for the request. Someone who controls the domain could give a public address the first time and a private one the second. This is called DNS rebinding.</p>
-<p>Closing it properly means connecting to the exact address that was checked, or putting the tool on a network that can’t reach anything private. The README says so, because a known limit is safer than a hidden one.</p>
+<h2>Closing the last gap</h2>
+<p>My first version looked the name up once for the check and again for the request. Someone who controls the domain could give a public address the first time and a private one the second. This is called DNS rebinding.</p>
+<p>That is why <code>check_public</code> now returns the address it approved, and <code>request</code> connects to exactly that one instead of looking the name up again. The certificate is still checked against the website’s name, so HTTPS works as usual.</p>
+<p>If you run a tool like this for other people, still put it on a network that can’t reach anything private. One check can have a bug. Two rarely have the same one.</p>
 <p>The code is in <code>security_check.py</code> in the <a href="https://github.com/Hafiz-shamnad/URL-Analyzer">URL Analyzer repository</a>.</p>
 </div>
 <p class="body">Project: <a href="/projects/url-analyzer/">URL Analyzer</a></p>
