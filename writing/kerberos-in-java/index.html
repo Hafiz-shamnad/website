@@ -63,8 +63,8 @@
 <p>Each row looked like a detail when I was reading about Kerberos. Each one turned out to be an answer to a specific attack.</p>
 <h2>Why this is useful beyond the exercise</h2>
 <p>Ticket attacks against Active Directory make more sense once you have held the tickets yourself. Pass-the-ticket works because a ticket is proof on its own. A golden ticket works because whoever has the server’s key can write any ticket they like.</p>
-<h2>What comes next</h2>
-<p>Names and expiry times in tickets first, then timestamped authenticators, then a key made from the password so it is never sent, and finally AES-GCM in place of AES-CBC so that changed tickets are caught.</p>
+<h2>What came next</h2>
+<p>I have since fixed all four: <a href="/writing/kerberos-four-fixes/">what the fixes took, and what still works for an attacker</a>. The table above describes the first version.</p>
 <p>The code is in the <a href="https://github.com/Hafiz-shamnad/Kerberos">Kerberos repository</a>. It is for learning, so please don’t protect anything with it.</p>
 </div>
 <p class="body">Project: <a href="/projects/kerberos/">Kerberos in Java</a></p>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four fixes that turned my toy Kerberos into a lesson</title>
+<meta name="description" content="Each missing part of the protocol was the answer to an attack. Here is what adding them back took.">
+<link rel="canonical" href="https://hafiz-shamnad.vercel.app/writing/kerberos-four-fixes/">
+<meta property="og:type" content="article"><meta property="og:title" content="Four fixes that turned my toy Kerberos into a lesson"><meta property="og:description" content="Each missing part of the protocol was the answer to an attack. Here is what adding them back took."><meta property="og:url" content="https://hafiz-shamnad.vercel.app/writing/kerberos-four-fixes/"><meta property="og:image" content="https://hafiz-shamnad.vercel.app/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Writing by Hafiz Shamnad" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=7d71cc4f">
+<script type="module" src="/assets/site.js?v=756d6d0d"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="mark" href="/">Hafiz Shamnad</a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/#record">CTF record</a><a href="/#experience">Experience</a><a href="/writing/" aria-current="page">Writing</a><a href="/#contact">Contact</a></nav></header>
+<main id="main">
+<article class="post"><h1>Four fixes that turned my toy Kerberos into a lesson</h1><p class="lead">Each missing part of the protocol was the answer to an attack. Here is what adding them back took.</p><p class="quiet"><time datetime="2027-01-02">2 January 2027</time>, 3 minute read</p>
+<div class="body"><p>I ended <a href="/writing/kerberos-in-java/">an earlier post</a> with four things my Java version of Kerberos got wrong. It sent the password to the server, its tickets never expired, a copied ticket worked forever, and a changed ticket could go unnoticed. All four are now fixed.</p>
+<h2>1. The password stays at home</h2>
+<p>The client and the server each make the same key from the password, using PBKDF2. The client seals the current time with that key and sends the result. If the server can open it, the client must know the password.</p>
+<p>The password itself never travels. An unknown username and a wrong password also get the same answer, so the login can’t be used to find out who has an account.</p>
+<h2>2. Tickets expire</h2>
+<p>A ticket now holds a name, a service and an end time. A login lasts eight hours and a service ticket lasts one. A service ticket also never outlives the login it came from, which is easy to forget: without that rule, a ticket taken in the last minute would outlast the login by almost an hour.</p>
+<h2>3. A ticket is no longer enough</h2>
+<p>This was the biggest change. Every request now carries a ticket and a fresh <strong>proof</strong>, which Kerberos calls an authenticator. It holds the time and a random number, sealed with a session key that only the real client has.</p>
+<p>The server refuses a proof that is more than five minutes old, and remembers the recent ones so that none works twice. The two rules need each other. Without the age limit, the server would have to remember every proof forever. Without the memory, a copied request would work for five minutes.</p>
+<h2>4. Changes are noticed</h2>
+<p>AES-CBC hid what was in a ticket but didn’t protect it. AES-GCM does both. One test flips every single bit of a ticket, one at a time, and each changed copy is refused.</p>
+<p>Each message is also tied to its step, so a reply can’t be passed off as a request.</p>
+<h2>Testing the tests</h2>
+<p>There are 30 tests, and most are attacks. To see whether they were any good, I removed 17 protections from the code, one at a time, and ran the tests again. The first time, two removals broke nothing.</p>
+<p>Both were checks the client makes on the replies it gets. The tests had been busy attacking the servers, and had never asked whether the client could be fooled by a fake one. Each now has its own test, and all 17 removals are caught.</p>
+<h2>What still works for an attacker</h2>
+<ul>
+<li><strong>Guessing.</strong> Someone who records a login can try passwords against it on their own computer. A slow key helps, but a weak password can still be found.</li>
+<li><strong>Stealing the ticket and its session key together.</strong> That is pass-the-ticket, and it works until the ticket expires.</li>
+<li><strong>Stealing the server’s key.</strong> Whoever has it can write any ticket they like. That is a golden ticket.</li>
+</ul>
+<p>Real Kerberos lives with these too, which is why strong passwords and well-guarded domain controllers matter so much.</p>
+<p>The code is in the <a href="https://github.com/Hafiz-shamnad/Kerberos">Kerberos repository</a>. It is still for learning, so please don’t protect anything with it.</p>
+</div>
+<p class="body">Project: <a href="/projects/kerberos/">Kerberos in Java</a></p>
+<a class="next" href="/writing/kerberos-in-java/"><span class="hand">Read next</span><strong>I built Kerberos in Java. Here is what it gets wrong</strong></a></article>
+</main>
+<footer><p>Hafiz Shamnad, Bengaluru, India</p><p><a href="https://github.com/Hafiz-shamnad">GitHub</a> <a href="https://www.linkedin.com/in/hafiz-shamnad">LinkedIn</a> <a href="https://x.com/hafiz_shamnad">X</a> <a href="https://www.instagram.com/hafizzz.shd">Instagram</a> <a href="/feed.xml">RSS</a></p></footer>
+</body>
+</html>
