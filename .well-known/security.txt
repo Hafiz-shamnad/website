@@ -1,0 +1,6 @@
+# Found a problem with this site? Please tell me.
+# flag{rfc_9116}
+Contact: mailto:connectme.hafiz@gmail.com
+Expires: 2027-12-31T23:59:59Z
+Preferred-Languages: en
+Canonical: https://hafiz-shamnad.vercel.app/.well-known/security.txt

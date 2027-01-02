@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URL Analyzer, a project by Hafiz Shamnad</title>
+<meta name="description" content="Checks whether a website uses HTTPS, has a valid certificate and sends the security headers that protect visitors.">
+<link rel="canonical" href="https://hafiz-shamnad.vercel.app/projects/url-analyzer/">
+<meta property="og:type" content="article"><meta property="og:title" content="URL Analyzer, a project by Hafiz Shamnad"><meta property="og:description" content="Checks whether a website uses HTTPS, has a valid certificate and sends the security headers that protect visitors."><meta property="og:url" content="https://hafiz-shamnad.vercel.app/projects/url-analyzer/"><meta property="og:image" content="https://hafiz-shamnad.vercel.app/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Writing by Hafiz Shamnad" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=1cba1222">
+<script type="module" src="/assets/site.js?v=756d6d0d"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="mark" href="/">Hafiz Shamnad</a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="/#about">About</a><a href="/projects/" aria-current="page">Projects</a><a href="/#record">CTF record</a><a href="/#experience">Experience</a><a href="/writing/">Writing</a><a href="/#contact">Contact</a></nav></header>
+<main id="main">
+<article class="project"><h1 class="big">URL Analyzer</h1>
+<div class="cols"><p class="lead">Checks whether a website uses HTTPS, has a valid certificate and sends the security headers that protect visitors.</p><dl class="facts"><div><dt>Built with</dt><dd>Python, Flask</dd></div><div><dt>Year</dt><dd>2024</dd></div><div><dt>Code</dt><dd><a href="https://github.com/Hafiz-shamnad/URL-Analyzer">View on GitHub</a></dd></div></dl></div>
+<figure class="wide"><img src="/assets/img/url-analyzer.webp" alt="URL Analyzer results for example.com with 2 of 7 checks passed" width="1200" height="984" loading="lazy"></figure>
+<div class="body"><h2>Why I built it</h2><p>Seven quick checks say a lot about how carefully a website is run. Each result explains why the check matters.</p><h2>How it works</h2><dl class="parts"><div><dt>Seven checks</dt><dd>HTTPS, the certificate, and five security headers, including HSTS and Content-Security-Policy.</dd></div><div><dt>Safe to run</dt><dd>It refuses private and local addresses and checks every redirect, so it can’t be used to reach internal systems (SSRF).</dd></div><div><dt>API</dt><dd>The same checks are available as JSON.</dd></div></dl></div>
+
+<div class="body"><h2>Limits</h2><p>It checks that each header is present, not how well it is set up, and looks at one page per site.</p><p>I wrote about this: <a href="/writing/url-checker-ssrf/">A URL checker that can’t be turned on its own network</a></p></div>
+<a class="next" href="/projects/phishing-detector/"><span class="hand">Next project</span><strong>Phishing Detector</strong></a></article>
+</main>
+<footer><p>Hafiz Shamnad, Bengaluru, India</p><p><a href="https://github.com/Hafiz-shamnad">GitHub</a> <a href="https://www.linkedin.com/in/hafiz-shamnad">LinkedIn</a> <a href="https://x.com/hafiz_shamnad">X</a> <a href="https://www.instagram.com/hafizzz.shd">Instagram</a> <a href="/feed.xml">RSS</a></p></footer>
+</body>
+</html>

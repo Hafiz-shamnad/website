@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaultify, a project by Hafiz Shamnad</title>
+<meta name="description" content="Shows how to store a password safely: keep a salted hash, never the password.">
+<link rel="canonical" href="https://hafiz-shamnad.vercel.app/projects/vaultify/">
+<meta property="og:type" content="article"><meta property="og:title" content="Vaultify, a project by Hafiz Shamnad"><meta property="og:description" content="Shows how to store a password safely: keep a salted hash, never the password."><meta property="og:url" content="https://hafiz-shamnad.vercel.app/projects/vaultify/"><meta property="og:image" content="https://hafiz-shamnad.vercel.app/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Writing by Hafiz Shamnad" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=1cba1222">
+<script type="module" src="/assets/site.js?v=756d6d0d"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="mark" href="/">Hafiz Shamnad</a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="/#about">About</a><a href="/projects/" aria-current="page">Projects</a><a href="/#record">CTF record</a><a href="/#experience">Experience</a><a href="/writing/">Writing</a><a href="/#contact">Contact</a></nav></header>
+<main id="main">
+<article class="project"><h1 class="big">Vaultify</h1>
+<div class="cols"><p class="lead">Shows how to store a password safely: keep a salted hash, never the password.</p><dl class="facts"><div><dt>Built with</dt><dd>Java, Swing, PBKDF2</dd></div><div><dt>Code</dt><dd><a href="https://github.com/Hafiz-shamnad/Vaultify">View on GitHub</a></dd></div></dl></div>
+<figure class="wide small"><img src="/assets/img/vaultify.webp" alt="The Vaultify window" width="436" height="383" loading="lazy"></figure>
+<div class="body"><h2>Why I built it</h2><p>A small demonstration of something many apps still get wrong.</p><h2>How it works</h2><dl class="parts"><div><dt>Salt</dt><dd>Sixteen random bytes, so equal passwords get different hashes.</dd></div><div><dt>Slow on purpose</dt><dd>600,000 rounds of PBKDF2 make guessing expensive.</dd></div><div><dt>Constant-time check</dt><dd>Comparing takes the same time for every guess.</dd></div></dl></div>
+
+<div class="body"><h2>Limits</h2><p>It holds one password in memory and forgets it when you close the window. It is not a password manager.</p><p>I wrote about this: <a href="/writing/cant-show-your-password/">Why a good app can’t show you your password</a></p></div>
+<a class="next" href="/projects/safemesh/"><span class="hand">Next project</span><strong>SafeMesh</strong></a></article>
+</main>
+<footer><p>Hafiz Shamnad, Bengaluru, India</p><p><a href="https://github.com/Hafiz-shamnad">GitHub</a> <a href="https://www.linkedin.com/in/hafiz-shamnad">LinkedIn</a> <a href="https://x.com/hafiz_shamnad">X</a> <a href="https://www.instagram.com/hafizzz.shd">Instagram</a> <a href="/feed.xml">RSS</a></p></footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I built Kerberos in Java. Here is what it gets wrong</title>
+<meta name="description" content="Writing a small version of the protocol showed me why the real one has so many parts.">
+<link rel="canonical" href="https://hafiz-shamnad.vercel.app/writing/kerberos-in-java/">
+<meta property="og:type" content="article"><meta property="og:title" content="I built Kerberos in Java. Here is what it gets wrong"><meta property="og:description" content="Writing a small version of the protocol showed me why the real one has so many parts."><meta property="og:url" content="https://hafiz-shamnad.vercel.app/writing/kerberos-in-java/"><meta property="og:image" content="https://hafiz-shamnad.vercel.app/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Writing by Hafiz Shamnad" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=1cba1222">
+<script type="module" src="/assets/site.js?v=756d6d0d"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="mark" href="/">Hafiz Shamnad</a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/#record">CTF record</a><a href="/#experience">Experience</a><a href="/writing/" aria-current="page">Writing</a><a href="/#contact">Contact</a></nav></header>
+<main id="main">
+<article class="post"><h1>I built Kerberos in Java. Here is what it gets wrong</h1><p class="lead">Writing a small version of the protocol showed me why the real one has so many parts.</p><p class="quiet"><time datetime="2027-01-02">2 January 2027</time>, 2 minute read</p>
+<div class="body"><p>Kerberos lets you log in once and then use many services without sending your password to each one. Diagrams of it are easy to nod along to, so I wrote a small version in Java to find out whether I understood it.</p>
+<h2>The three steps</h2>
+<ol>
+<li>You prove who you are to the <strong>Authentication Server</strong>. It gives you a ticket-granting ticket and a session key.</li>
+<li>You show that ticket to the <strong>Ticket Granting Server</strong> and ask for a service. It gives you a ticket for that service.</li>
+<li>You show the second ticket to the <strong>service</strong>, which lets you in.</li>
+</ol>
+<p>The clever part is that you carry tickets you can’t read. The first is encrypted with a key only the two servers know. The second is encrypted with the service’s own key. You are a courier for messages between machines that never need to talk to each other.</p>
+<h2>Where mine falls short</h2>
+<p>My version runs, and it rejects wrong passwords, unknown services and keys that don’t match. Compared with the real protocol, it also leaves out the parts that make Kerberos safe.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Real Kerberos</th>
+<th>Mine</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The password never leaves your machine</td>
+<td>The client sends it to the server</td>
+<td>Anyone listening could read it</td>
+</tr>
+<tr>
+<td>Tickets expire</td>
+<td>Tickets last forever</td>
+<td>A stolen ticket is good for life</td>
+</tr>
+<tr>
+<td>Timestamps help stop a ticket being replayed</td>
+<td>The same ticket works again and again</td>
+<td>Copying a ticket is as good as logging in</td>
+</tr>
+<tr>
+<td>Encryption detects tampering</td>
+<td>AES-CBC hides content but doesn’t protect it from changes</td>
+<td>An altered ticket may go unnoticed</td>
+</tr>
+</tbody></table></div>
+<p>Each row looked like a detail when I was reading about Kerberos. Each one turned out to be an answer to a specific attack.</p>
+<h2>Why this is useful beyond the exercise</h2>
+<p>Ticket attacks against Active Directory make more sense once you have held the tickets yourself. Pass-the-ticket works because a ticket is proof on its own. A golden ticket works because whoever has the server’s key can write any ticket they like.</p>
+<h2>What comes next</h2>
+<p>Names and expiry times in tickets first, then timestamped authenticators, then a key made from the password so it is never sent, and finally AES-GCM in place of AES-CBC so that changed tickets are caught.</p>
+<p>The code is in the <a href="https://github.com/Hafiz-shamnad/Kerberos">Kerberos repository</a>. It is for learning, so please don’t protect anything with it.</p>
+</div>
+<p class="body">Project: <a href="/projects/kerberos/">Kerberos in Java</a></p>
+<a class="next" href="/writing/cant-show-your-password/"><span class="hand">Read next</span><strong>Why a good app can’t show you your password</strong></a></article>
+</main>
+<footer><p>Hafiz Shamnad, Bengaluru, India</p><p><a href="https://github.com/Hafiz-shamnad">GitHub</a> <a href="https://www.linkedin.com/in/hafiz-shamnad">LinkedIn</a> <a href="https://x.com/hafiz_shamnad">X</a> <a href="https://www.instagram.com/hafizzz.shd">Instagram</a> <a href="/feed.xml">RSS</a></p></footer>
+</body>
+</html>

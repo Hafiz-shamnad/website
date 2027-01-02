@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why a good app can’t show you your password</title>
+<meta name="description" content="Hashing and encryption are often mixed up. Two small projects show when to use each.">
+<link rel="canonical" href="https://hafiz-shamnad.vercel.app/writing/cant-show-your-password/">
+<meta property="og:type" content="article"><meta property="og:title" content="Why a good app can’t show you your password"><meta property="og:description" content="Hashing and encryption are often mixed up. Two small projects show when to use each."><meta property="og:url" content="https://hafiz-shamnad.vercel.app/writing/cant-show-your-password/"><meta property="og:image" content="https://hafiz-shamnad.vercel.app/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Writing by Hafiz Shamnad" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=1cba1222">
+<script type="module" src="/assets/site.js?v=756d6d0d"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="mark" href="/">Hafiz Shamnad</a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/#record">CTF record</a><a href="/#experience">Experience</a><a href="/writing/" aria-current="page">Writing</a><a href="/#contact">Contact</a></nav></header>
+<main id="main">
+<article class="post"><h1>Why a good app can’t show you your password</h1><p class="lead">Hashing and encryption are often mixed up. Two small projects show when to use each.</p><p class="quiet"><time datetime="2027-01-02">2 January 2027</time>, 2 minute read</p>
+<div class="body"><p>If a website can email you your old password, it has been storing it in a form it can read. Anyone who steals the database might read it too.</p>
+<p>I built two small apps that handle secrets in opposite ways, and together they explain the difference.</p>
+<h2>Vaultify only needs to check</h2>
+<p>Vaultify stores a password and later tells you whether an attempt matches. It never needs the password back, so it doesn’t keep it. It keeps a hash, a one-way result that can’t be reversed.</p>
+<p>A plain hash isn’t enough, though. Three things make it hold up:</p>
+<ul>
+<li><strong>A random salt.</strong> Sixteen random bytes are mixed in, so two people with the same password get different hashes, and lists of ready-made hashes are useless.</li>
+<li><strong>Deliberate slowness.</strong> PBKDF2 repeats the work 600,000 times. You don’t notice it once. Someone trying a billion guesses does.</li>
+<li><strong>A constant-time comparison.</strong> The check takes the same time however close the guess is, so timing gives nothing away.</li>
+</ul>
+<h2>Secure File Manager needs the file back</h2>
+<p>A stored file is different. You want the original, so hashing is no use. Secure File Manager encrypts files with Fernet, which combines AES with a signature. The signature means a file that was changed on disk is refused instead of being opened.</p>
+<p>The cost is a key. Whoever holds it can read everything, and if it is lost, so are the files. That is why the key comes from the environment and never sits in the code.</p>
+<h2>The rule I use</h2>
+<p>Ask whether you will ever need the original again.</p>
+<ul>
+<li><strong>No, I only need to check it:</strong> hash it, with a salt and a slow function.</li>
+<li><strong>Yes, I need it back:</strong> encrypt it, and plan where the key lives.</li>
+</ul>
+<p>A password manager is the second kind, since it has to show your passwords to you. Vaultify is not one, and its README says so.</p>
+<p>Both are on GitHub: <a href="https://github.com/Hafiz-shamnad/Vaultify">Vaultify</a> and <a href="https://github.com/Hafiz-shamnad/Secure-file-manager">Secure File Manager</a>.</p>
+</div>
+<p class="body">Project: <a href="/projects/vaultify/">Vaultify</a></p>
+<a class="next" href="/writing/stop-flag-guessing/"><span class="hand">Read next</span><strong>How 0xArena stops people guessing flags</strong></a></article>
+</main>
+<footer><p>Hafiz Shamnad, Bengaluru, India</p><p><a href="https://github.com/Hafiz-shamnad">GitHub</a> <a href="https://www.linkedin.com/in/hafiz-shamnad">LinkedIn</a> <a href="https://x.com/hafiz_shamnad">X</a> <a href="https://www.instagram.com/hafizzz.shd">Instagram</a> <a href="/feed.xml">RSS</a></p></footer>
+</body>
+</html>

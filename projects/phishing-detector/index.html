@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phishing Detector, a project by Hafiz Shamnad</title>
+<meta name="description" content="Paste an email and a machine learning model says whether it looks like phishing. 96.5% accurate on 3,727 test emails.">
+<link rel="canonical" href="https://hafiz-shamnad.vercel.app/projects/phishing-detector/">
+<meta property="og:type" content="article"><meta property="og:title" content="Phishing Detector, a project by Hafiz Shamnad"><meta property="og:description" content="Paste an email and a machine learning model says whether it looks like phishing. 96.5% accurate on 3,727 test emails."><meta property="og:url" content="https://hafiz-shamnad.vercel.app/projects/phishing-detector/"><meta property="og:image" content="https://hafiz-shamnad.vercel.app/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Writing by Hafiz Shamnad" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=1cba1222">
+<script type="module" src="/assets/site.js?v=756d6d0d"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="mark" href="/">Hafiz Shamnad</a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="/#about">About</a><a href="/projects/" aria-current="page">Projects</a><a href="/#record">CTF record</a><a href="/#experience">Experience</a><a href="/writing/">Writing</a><a href="/#contact">Contact</a></nav></header>
+<main id="main">
+<article class="project"><h1 class="big">Phishing Detector</h1>
+<div class="cols"><p class="lead">Paste an email and a machine learning model says whether it looks like phishing. 96.5% accurate on 3,727 test emails.</p><dl class="facts"><div><dt>Built with</dt><dd>Python, Django, scikit-learn</dd></div><div><dt>Code</dt><dd><a href="https://github.com/Hafiz-shamnad/phishing_detector">View on GitHub</a></dd></div></dl></div>
+<figure class="wide"><img src="/assets/img/phishing.webp" alt="An email marked as phishing by the detector" width="1200" height="864" loading="lazy"></figure>
+<div class="body"><h2>Why I built it</h2><p>I wanted a model I could explain, so it uses TF-IDF and logistic regression instead of something larger.</p><h2>How it works</h2><dl class="parts"><div><dt>Results</dt><dd>It caught 1,475 of 1,518 phishing emails and wrongly flagged 87 of 2,209 safe ones.</dd></div><div><dt>Private</dt><dd>Emails are checked on your own machine and aren’t saved.</dd></div></dl></div>
+
+<div class="body"><h2>Limits</h2><p>It reads only the text, not the sender, links or attachments, and it learned from English emails.</p><p>I wrote about this: <a href="/writing/accuracy-is-not-enough/">96.5% accurate, and most warnings would still be wrong</a></p></div>
+<a class="next" href="/projects/secure-file-manager/"><span class="hand">Next project</span><strong>Secure File Manager</strong></a></article>
+</main>
+<footer><p>Hafiz Shamnad, Bengaluru, India</p><p><a href="https://github.com/Hafiz-shamnad">GitHub</a> <a href="https://www.linkedin.com/in/hafiz-shamnad">LinkedIn</a> <a href="https://x.com/hafiz_shamnad">X</a> <a href="https://www.instagram.com/hafizzz.shd">Instagram</a> <a href="/feed.xml">RSS</a></p></footer>
+</body>
+</html>

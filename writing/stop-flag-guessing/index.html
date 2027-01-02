@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How 0xArena stops people guessing flags</title>
+<meta name="description" content="Limiting guesses sounds like a one-line fix. Teams, parallel requests and restarts make it harder.">
+<link rel="canonical" href="https://hafiz-shamnad.vercel.app/writing/stop-flag-guessing/">
+<meta property="og:type" content="article"><meta property="og:title" content="How 0xArena stops people guessing flags"><meta property="og:description" content="Limiting guesses sounds like a one-line fix. Teams, parallel requests and restarts make it harder."><meta property="og:url" content="https://hafiz-shamnad.vercel.app/writing/stop-flag-guessing/"><meta property="og:image" content="https://hafiz-shamnad.vercel.app/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Writing by Hafiz Shamnad" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=1cba1222">
+<script type="module" src="/assets/site.js?v=756d6d0d"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="mark" href="/">Hafiz Shamnad</a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/#record">CTF record</a><a href="/#experience">Experience</a><a href="/writing/" aria-current="page">Writing</a><a href="/#contact">Contact</a></nav></header>
+<main id="main">
+<article class="post"><h1>How 0xArena stops people guessing flags</h1><p class="lead">Limiting guesses sounds like a one-line fix. Teams, parallel requests and restarts make it harder.</p><p class="quiet"><time datetime="2027-01-02">2 January 2027</time>, 2 minute read</p>
+<div class="body"><p>A Capture The Flag platform has one job that matters more than the rest: deciding whether a submitted flag is right. If someone can send thousands of guesses a minute, the challenge stops being about skill.</p>
+<p>0xArena allows five wrong flags on one challenge within a minute. After that, the team waits 60 seconds. The rule is short. Making it hold is where the work is.</p>
+<h2>Count in the database, not in memory</h2>
+<p>The simple version keeps a counter in the server’s memory. It resets every time the server restarts, and if you run two copies of the server, each keeps its own count.</p>
+<p>0xArena already records every wrong attempt, so the limit reads those records:</p>
+<pre tabindex="0"><code class="language-js">const wrong = await tx.attempt.findMany({
+  where: { challengeId, correct: false, user: solver },
+  orderBy: { attemptAt: &quot;desc&quot; },
+  take: WRONG_LIMIT,
+  select: { attemptAt: true }
+});
+</code></pre>
+<p>If the newest five wrong attempts fall inside one minute, the team waits. There is no second copy of the truth to keep in step.</p>
+<h2>Limit the team, not the person</h2>
+<p>Scores belong to teams. If the limit applied to each player, a team of four would get four times the guesses. So <code>solver</code> is the team when there is one, and the player only when there isn’t.</p>
+<h2>Close the gap between checking and writing</h2>
+<p>This is the part that is easy to miss. Say a team has four wrong attempts and sends 50 guesses at the same moment. Every request looks at the database, sees four, and decides it may continue. All 50 get through.</p>
+<p>The fix is to let only one submission per team and challenge run at a time. PostgreSQL has a lock made for this:</p>
+<pre tabindex="0"><code class="language-js">const [{ locked }] = await tx.$queryRaw`
+  SELECT pg_try_advisory_xact_lock(hashtext(${lockKey}::text)) AS locked`;
+</code></pre>
+<p>The lock belongs to the transaction, so it is released when the transaction ends, even if something fails halfway. A request that can’t get the lock is told to try again.</p>
+<p>It fixes a second problem for free. Two teammates who send the correct flag at the same instant can no longer both score.</p>
+<h2>Don’t punish waiting</h2>
+<p>A refused guess is not saved as an attempt. If it were, someone who kept clicking would keep pushing their own wait further away.</p>
+<h2>What I would still improve</h2>
+<p>Flags are stored as SHA-256 hashes with a secret value mixed in, so a leaked database doesn’t hand over the answers. All flags share that one secret, though. A separate salt for each challenge would be better.</p>
+<p>The code is in <code>flagController.js</code> in the <a href="https://github.com/Hafiz-shamnad/0xArena">0xArena repository</a>.</p>
+</div>
+<p class="body">Project: <a href="/projects/0xarena/">0xArena</a></p>
+<a class="next" href="/writing/url-checker-ssrf/"><span class="hand">Read next</span><strong>A URL checker that can’t be turned on its own network</strong></a></article>
+</main>
+<footer><p>Hafiz Shamnad, Bengaluru, India</p><p><a href="https://github.com/Hafiz-shamnad">GitHub</a> <a href="https://www.linkedin.com/in/hafiz-shamnad">LinkedIn</a> <a href="https://x.com/hafiz_shamnad">X</a> <a href="https://www.instagram.com/hafizzz.shd">Instagram</a> <a href="/feed.xml">RSS</a></p></footer>
+</body>
+</html>

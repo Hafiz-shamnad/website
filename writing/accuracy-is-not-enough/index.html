@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>96.5% accurate, and most warnings would still be wrong</title>
+<meta name="description" content="My phishing detector scores well in testing. In a normal inbox, most of its warnings would be false alarms.">
+<link rel="canonical" href="https://hafiz-shamnad.vercel.app/writing/accuracy-is-not-enough/">
+<meta property="og:type" content="article"><meta property="og:title" content="96.5% accurate, and most warnings would still be wrong"><meta property="og:description" content="My phishing detector scores well in testing. In a normal inbox, most of its warnings would be false alarms."><meta property="og:url" content="https://hafiz-shamnad.vercel.app/writing/accuracy-is-not-enough/"><meta property="og:image" content="https://hafiz-shamnad.vercel.app/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Writing by Hafiz Shamnad" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=1cba1222">
+<script type="module" src="/assets/site.js?v=756d6d0d"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="mark" href="/">Hafiz Shamnad</a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/#record">CTF record</a><a href="/#experience">Experience</a><a href="/writing/" aria-current="page">Writing</a><a href="/#contact">Contact</a></nav></header>
+<main id="main">
+<article class="post"><h1>96.5% accurate, and most warnings would still be wrong</h1><p class="lead">My phishing detector scores well in testing. In a normal inbox, most of its warnings would be false alarms.</p><p class="quiet"><time datetime="2027-01-02">2 January 2027</time>, 2 minute read</p>
+<div class="body"><p>My phishing detector was tested on 3,727 emails held back from training. It got 96.5% of them right. (The dataset repeats some emails. Counting only the ones that never appear in training, it is 97.4%.) That sounds ready to use. It isn’t, and the reason is worth knowing for anyone who works with security alerts.</p>
+<h2>The results</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Marked as phishing</th>
+<th>Marked as safe</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Really phishing (1,518)</td>
+<td>1,475</td>
+<td>43</td>
+</tr>
+<tr>
+<td>Really safe (2,209)</td>
+<td>87</td>
+<td>2,122</td>
+</tr>
+</tbody></table></div>
+<p>It catches 97% of phishing and wrongly flags about 4% of safe email. Of the emails it marked as phishing, 94% really were.</p>
+<h2>Now put it in a real inbox</h2>
+<p>In that test set, 41% of the emails were phishing. A real inbox is nothing like that. Suppose 1 in 100 is phishing, and take 1,000 emails:</p>
+<ul>
+<li>10 are phishing, and the model catches about 10</li>
+<li>990 are safe, and the model wrongly flags about 39 of them</li>
+</ul>
+<p>That is 49 warnings, and roughly 39 are false. The same model with the same accuracy is now wrong in about four warnings out of five.</p>
+<p>Nothing broke. Phishing is rare, so even a small error rate on the huge pile of safe email outweighs the real catches. This is the base rate problem, and it affects every detection rule in a security operations centre too.</p>
+<h2>What helps</h2>
+<ul>
+<li><strong>Report precision and recall, not only accuracy.</strong> A model that calls every email safe would be 99% accurate in that inbox and catch nothing.</li>
+<li><strong>Use the score, not just the verdict.</strong> The model gives a probability. Raising the bar for a warning trades a few missed emails for far fewer false alarms.</li>
+<li><strong>Combine signals.</strong> Mine reads only the text. Sender checks such as SPF, DKIM and DMARC would add evidence the words can’t give.</li>
+</ul>
+<h2>Why such a simple model</h2>
+<p>The text is turned into numbers with TF-IDF, then classified with logistic regression. It trains quickly, the file is small, and you can look up which words pushed an email towards phishing. For a learning project, being able to explain the answer was worth more than a slightly better score.</p>
+<p>The training script and the test results are in the <a href="https://github.com/Hafiz-shamnad/phishing_detector">repository</a>.</p>
+</div>
+<p class="body">Project: <a href="/projects/phishing-detector/">Phishing Detector</a></p>
+<a class="next" href="/writing/kerberos-in-java/"><span class="hand">Read next</span><strong>I built Kerberos in Java. Here is what it gets wrong</strong></a></article>
+</main>
+<footer><p>Hafiz Shamnad, Bengaluru, India</p><p><a href="https://github.com/Hafiz-shamnad">GitHub</a> <a href="https://www.linkedin.com/in/hafiz-shamnad">LinkedIn</a> <a href="https://x.com/hafiz_shamnad">X</a> <a href="https://www.instagram.com/hafizzz.shd">Instagram</a> <a href="/feed.xml">RSS</a></p></footer>
+</body>
+</html>

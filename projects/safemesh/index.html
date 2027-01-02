@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeMesh, a project by Hafiz Shamnad</title>
+<meta name="description" content="Finds the devices on a network, scores how risky each one is, and simulates how an attack could spread between them.">
+<link rel="canonical" href="https://hafiz-shamnad.vercel.app/projects/safemesh/">
+<meta property="og:type" content="article"><meta property="og:title" content="SafeMesh, a project by Hafiz Shamnad"><meta property="og:description" content="Finds the devices on a network, scores how risky each one is, and simulates how an attack could spread between them."><meta property="og:url" content="https://hafiz-shamnad.vercel.app/projects/safemesh/"><meta property="og:image" content="https://hafiz-shamnad.vercel.app/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Writing by Hafiz Shamnad" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=1cba1222">
+<script type="module" src="/assets/site.js?v=756d6d0d"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="mark" href="/">Hafiz Shamnad</a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="/#about">About</a><a href="/projects/" aria-current="page">Projects</a><a href="/#record">CTF record</a><a href="/#experience">Experience</a><a href="/writing/">Writing</a><a href="/#contact">Contact</a></nav></header>
+<main id="main">
+<article class="project"><h1 class="big">SafeMesh</h1>
+<div class="cols"><p class="lead">Finds the devices on a network, scores how risky each one is, and simulates how an attack could spread between them.</p><dl class="facts"><div><dt>Built with</dt><dd>Python, FastAPI, Next.js, Nmap, SQLite</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Code</dt><dd><a href="https://github.com/Hafiz-shamnad/SafeMesh">View on GitHub</a></dd></div></dl></div>
+<figure class="wide"><img src="/assets/img/safemesh.webp" alt="SafeMesh dashboard with device counts and risk scores" width="1400" height="831" loading="lazy"></figure>
+<div class="body"><h2>Why I built it</h2><p>You can’t protect a device you don’t know is there. SafeMesh starts by finding everything on the local network, then answers the next question: if one of these is compromised, what falls next?</p><h2>How it works</h2><dl class="parts"><div><dt>Discovery</dt><dd>An ARP sweep finds devices on the network. Android, Bluetooth and USB devices are picked up too.</dd></div><div><dt>Risk score</dt><dd>Each device gets a score from 0 to 10, based on its open ports, known vulnerabilities (CVEs), common weaknesses and type.</dd></div><div><dt>Attack simulation</dt><dd>Seven scenarios, including ransomware and router compromise, run on a digital copy of the network and never on the real devices. Each is mapped to MITRE ATT&amp;CK.</dd></div><div><dt>Reports</dt><dd>Results are kept over time and can be exported as HTML, JSON or PDF.</dd></div></dl></div>
+<div class="shots n2"><figure><img src="/assets/img/safemesh-attack.webp" alt="Simulated malware spreading from a Windows PC" width="1400" height="831" loading="lazy"><figcaption>Simulated malware spreading from a Windows PC</figcaption></figure><figure><img src="/assets/img/safemesh-map.webp" alt="Network map with devices coloured by risk" width="1400" height="831" loading="lazy"><figcaption>Network map with devices coloured by risk</figcaption></figure></div>
+<div class="body"><h2>Limits</h2><p>It scans only the local /24 subnet. CVEs are matched by vendor and device type, so they are leads to check and not confirmed vulnerabilities. The API doesn’t check logins yet, so it should stay on your own machine.</p><p class="quiet">The screenshots use a made-up network.</p></div>
+<a class="next" href="/projects/0xarena/"><span class="hand">Next project</span><strong>0xArena</strong></a></article>
+</main>
+<footer><p>Hafiz Shamnad, Bengaluru, India</p><p><a href="https://github.com/Hafiz-shamnad">GitHub</a> <a href="https://www.linkedin.com/in/hafiz-shamnad">LinkedIn</a> <a href="https://x.com/hafiz_shamnad">X</a> <a href="https://www.instagram.com/hafizzz.shd">Instagram</a> <a href="/feed.xml">RSS</a></p></footer>
+</body>
+</html>
