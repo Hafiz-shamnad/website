@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustGrid, a project by Hafiz Shamnad</title>
+<meta name="description" content="Paste an email to see whether it looks like phishing, and which words, links and requests give it away.">
+<link rel="canonical" href="https://hafiz-shamnad.vercel.app/projects/trustgrid/">
+<meta property="og:type" content="article"><meta property="og:title" content="TrustGrid, a project by Hafiz Shamnad"><meta property="og:description" content="Paste an email to see whether it looks like phishing, and which words, links and requests give it away."><meta property="og:url" content="https://hafiz-shamnad.vercel.app/projects/trustgrid/"><meta property="og:image" content="https://hafiz-shamnad.vercel.app/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Writing by Hafiz Shamnad" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6a4681e9">
+<script type="module" src="/assets/site.js?v=756d6d0d"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="mark" href="/">Hafiz Shamnad</a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="/#about">About</a><a href="/projects/" aria-current="page">Projects</a><a href="/#record">CTF record</a><a href="/#experience">Experience</a><a href="/writing/">Writing</a><a href="/#contact">Contact</a></nav></header>
+<main id="main">
+<article class="project"><h1 class="big">TrustGrid</h1>
+<div class="cols"><p class="lead">Paste an email to see whether it looks like phishing, and which words, links and requests give it away.</p><dl class="facts"><div><dt>Built with</dt><dd>Python, Django, scikit-learn</dd></div><div><dt>Code</dt><dd><a href="https://github.com/Hafiz-shamnad/TrustGrid">View on GitHub</a></dd></div></dl></div>
+<figure class="wide"><img src="/assets/img/trustgrid.webp" alt="TrustGrid showing a made-up bank scam as a heat map, with its links and threats in red" width="1400" height="972" loading="lazy"></figure>
+<div class="body"><h2>Why I built it</h2><p>A yes or no doesn’t teach anyone to spot the next scam. TrustGrid draws the email as a heat map, so you can see where the danger is and why.</p><h2>How it works</h2><dl class="parts"><div><dt>Five areas</dt><dd>It checks the sender, links, requests, attachments and wording, and explains each sign it finds.</dd></div><div><dt>Explainable model</dt><dd>The wording is scored with TF-IDF and logistic regression, so the effect of every word can be shown.</dd></div><div><dt>Measured</dt><dd>It caught 1,482 of 1,518 phishing emails and wrongly flagged 99 of 2,209 safe ones: 96.4% accurate on 3,727 test emails.</dd></div><div><dt>Private</dt><dd>Emails are checked on your own machine and aren’t saved. Nothing in them is opened or run.</dd></div></dl></div>
+<div class="shots n2"><figure><img src="/assets/img/trustgrid-text.webp" alt="The words behind the result: red raises the risk, green lowers it" width="1400" height="972" loading="lazy"><figcaption>The words behind the result: red raises the risk, green lowers it</figcaption></figure><figure><img src="/assets/img/trustgrid-tactics.webp" alt="Where the email threatens, rushes and asks for private details, and what to do next" width="1400" height="972" loading="lazy"><figcaption>Where the email threatens, rushes and asks for private details, and what to do next</figcaption></figure></div>
+<div class="body"><h2>Limits</h2><p>The model learned from older English emails, and the test emails had only text, so the sender, link and attachment checks aren’t part of that measurement.</p><p class="quiet">The emails in the screenshots are made up.</p><p>I wrote about this: <a href="/writing/accuracy-is-not-enough/">96.4% accurate, and most warnings would still be wrong</a></p></div>
+<a class="next" href="/projects/secure-file-manager/"><span class="hand">Next project</span><strong>Secure File Manager</strong></a></article>
+</main>
+<footer><p>Hafiz Shamnad, Bengaluru, India</p><p><a href="https://github.com/Hafiz-shamnad">GitHub</a> <a href="https://www.linkedin.com/in/hafiz-shamnad">LinkedIn</a> <a href="https://x.com/hafiz_shamnad">X</a> <a href="https://www.instagram.com/hafizzz.shd">Instagram</a> <a href="/feed.xml">RSS</a></p></footer>
+</body>
+</html>

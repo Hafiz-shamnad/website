@@ -25,6 +25,11 @@
       "source": "/projects/url-analyzer/",
       "destination": "/projects/linkintel/",
       "permanent": true
+    },
+    {
+      "source": "/projects/phishing-detector/",
+      "destination": "/projects/trustgrid/",
+      "permanent": true
     }
   ],
   "headers": [
