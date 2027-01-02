@@ -151,3 +151,4 @@ pre{background:#0a0911;border:1px solid var(--line);padding:20px;overflow-x:auto
 .jobs li,.certs li,.index .certs li,.posts a,.plist a{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+.body .posts{list-style:none;padding:0;margin-top:20px}.body .posts li{margin:0;padding:0}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The best thing a password manager does is refuse</title>
+<meta name="description" content="You can be fooled by a look-alike address. Exact matching can’t, if it is done carefully.">
+<link rel="canonical" href="https://hafiz-shamnad.vercel.app/writing/careful-autofill/">
+<meta property="og:type" content="article"><meta property="og:title" content="The best thing a password manager does is refuse"><meta property="og:description" content="You can be fooled by a look-alike address. Exact matching can’t, if it is done carefully."><meta property="og:url" content="https://hafiz-shamnad.vercel.app/writing/careful-autofill/"><meta property="og:image" content="https://hafiz-shamnad.vercel.app/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Writing by Hafiz Shamnad" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=7d71cc4f">
+<script type="module" src="/assets/site.js?v=756d6d0d"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="mark" href="/">Hafiz Shamnad</a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/#record">CTF record</a><a href="/#experience">Experience</a><a href="/writing/" aria-current="page">Writing</a><a href="/#contact">Contact</a></nav></header>
+<main id="main">
+<article class="post"><h1>The best thing a password manager does is refuse</h1><p class="lead">You can be fooled by a look-alike address. Exact matching can’t, if it is done carefully.</p><p class="quiet"><time datetime="2027-01-02">2 January 2027</time>, 2 minute read</p>
+<div class="body"><p>Most people think of a password manager as a place to keep passwords. Its other job matters just as much. When you land on a fake login page, it should offer you nothing.</p>
+<p>You compare addresses by eye, and <code>examp1e.com</code> looks fine at a glance. Software compares every character. When I built the browser extension for Vaultify, most of the work went into deciding when to say no.</p>
+<h2>What counts as the same site</h2>
+<p>The page has to match the saved login on three things: the host name, the port, and whether it uses HTTPS. Only <code>www.</code> is ignored. For a login saved on <code>https://pinecrest.example</code>, the tests check that all of these are refused:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Address</th>
+<th>The trick</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>https://pinecrest.examp1e</code></td>
+<td>A digit in place of a letter</td>
+</tr>
+<tr>
+<td><code>https://pinecrest.example.evil.example</code></td>
+<td>The real name at the front of someone else’s domain</td>
+</tr>
+<tr>
+<td><code>https://pinecrest.example@evil.example</code></td>
+<td>Everything before the @ is a username, not the site</td>
+</tr>
+<tr>
+<td><code>http://pinecrest.example</code></td>
+<td>No encryption, so the network can read it</td>
+</tr>
+<tr>
+<td><code>https://login.pinecrest.example</code></td>
+<td>A different host under the same domain</td>
+</tr>
+</tbody></table></div>
+<p>The last one may be perfectly honest. Many password managers fill across a whole domain because it is convenient. That also means a forgotten subdomain that someone else has taken over could ask for your main password. Vaultify takes the strict side, and the price is that you sometimes save a login twice.</p>
+<h2>Check in more than one place</h2>
+<p>The extension asks the app for a login, but the app doesn’t simply trust it:</p>
+<pre tabindex="0"><code class="language-java">// Checked again here, so a mistake in the extension
+// can&#39;t hand out another site&#39;s password.
+if (!fits(item, page)) throw new Problem(403, &quot;That login is saved for a different site.&quot;);
+</code></pre>
+<p>Just before typing anything, the extension also confirms that the tab is still on the same site. A page can send you somewhere else between your click and the fill.</p>
+<h2>Don’t fetch what you can’t use</h2>
+<p>The password is requested only after the extension has found somewhere to put it. Before that, it looks at the page and stops if:</p>
+<ul>
+<li>there is no login form, or the fields are hidden. Invisible fields are a known way to collect details without you noticing</li>
+<li>the page is encrypted but the form would send your password over plain HTTP</li>
+</ul>
+<p>And nothing happens until you click. Filling automatically when a page loads is convenient, and it also hands the password to any bad script that is already on the page.</p>
+<h2>What it can’t stop</h2>
+<p>If the real site has been broken into, the address is right and the password goes to whoever controls the page. Two-step codes limit that damage. They don’t remove it.</p>
+<p>Vaultify is a learning project, and nobody independent has reviewed it. The rule itself is about ten lines in <code>Site.java</code>, in the <a href="https://github.com/Hafiz-shamnad/Vaultify">Vaultify repository</a>.</p>
+</div>
+<p class="body">Project: <a href="/projects/vaultify/">Vaultify</a></p>
+<a class="next" href="/writing/accuracy-is-not-enough/"><span class="hand">Read next</span><strong>96.4% accurate, and most warnings would still be wrong</strong></a></article>
+</main>
+<footer><p>Hafiz Shamnad, Bengaluru, India</p><p><a href="https://github.com/Hafiz-shamnad">GitHub</a> <a href="https://www.linkedin.com/in/hafiz-shamnad">LinkedIn</a> <a href="https://x.com/hafiz_shamnad">X</a> <a href="https://www.instagram.com/hafizzz.shd">Instagram</a> <a href="/feed.xml">RSS</a></p></footer>
+</body>
+</html>

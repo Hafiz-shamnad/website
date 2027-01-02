@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My new AWS account passed 7 security checks. Three meant nothing</title>
+<meta name="description" content="I checked an empty account against part of the CIS benchmark, secured it with Terraform, and checked again.">
+<link rel="canonical" href="https://hafiz-shamnad.vercel.app/writing/aws-empty-passes/">
+<meta property="og:type" content="article"><meta property="og:title" content="My new AWS account passed 7 security checks. Three meant nothing"><meta property="og:description" content="I checked an empty account against part of the CIS benchmark, secured it with Terraform, and checked again."><meta property="og:url" content="https://hafiz-shamnad.vercel.app/writing/aws-empty-passes/"><meta property="og:image" content="https://hafiz-shamnad.vercel.app/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Writing by Hafiz Shamnad" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=7d71cc4f">
+<script type="module" src="/assets/site.js?v=756d6d0d"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="mark" href="/">Hafiz Shamnad</a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/#record">CTF record</a><a href="/#experience">Experience</a><a href="/writing/" aria-current="page">Writing</a><a href="/#contact">Contact</a></nav></header>
+<main id="main">
+<article class="post"><h1>My new AWS account passed 7 security checks. Three meant nothing</h1><p class="lead">I checked an empty account against part of the CIS benchmark, secured it with Terraform, and checked again.</p><p class="quiet"><time datetime="2027-01-02">2 January 2027</time>, 2 minute read</p>
+<div class="body"><p>To practise cloud security I opened a personal AWS account and wrote a script that checks it against 17 controls from the CIS AWS Foundations Benchmark. I ran it before building anything, then again after setting up a secure baseline with Terraform.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Passed</th>
+<th>Failed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>New account</td>
+<td>7</td>
+<td>10</td>
+</tr>
+<tr>
+<td>After Terraform</td>
+<td>13</td>
+<td>4</td>
+</tr>
+</tbody></table></div>
+<p>The improvement is what I wanted to see. The seven passes at the start turned out to be more interesting.</p>
+<h2>A pass can mean &quot;nothing here&quot;</h2>
+<p>Two of the seven were real work: I had put multi-factor authentication on the root user, and it had no access keys. Two more said that SSH and RDP weren’t open to the internet, which was true because I hadn’t opened anything yet.</p>
+<p>The last three were these:</p>
+<ul>
+<li>S3 buckets refuse plain HTTP</li>
+<li>S3 buckets block public access</li>
+<li>Customer managed KMS keys rotate</li>
+</ul>
+<p>The account had no buckets and no keys of its own. My script looks for problems and reports a pass when it finds none, so an empty list passes.</p>
+<p>That is logical, and it is also misleading. Someone reading &quot;S3 buckets block public access: pass&quot; would think a protection was in place. The first bucket created the next day might not have it.</p>
+<p>My script already had a third result, for checks that couldn’t run. GuardDuty ended up there, because AWS hadn’t activated it on my new account. What it needs is a fourth: <strong>nothing to check</strong>.</p>
+<h2>What Terraform fixed</h2>
+<p>Six controls went from fail to pass:</p>
+<ul>
+<li>A minimum password length of 14, and no reuse of the last 24 passwords</li>
+<li>Access Analyzer, which reports anything shared outside the account</li>
+<li>A CloudTrail trail covering every Region, with log file validation and its own encryption key</li>
+</ul>
+<p>The three empty passes also became real ones. There was now a log bucket that refuses plain HTTP and public access, and a key that rotates.</p>
+<h2>The four I left failing</h2>
+<ul>
+<li><strong>AWS Config is off.</strong> It charges for each item it records.</li>
+<li><strong>The log bucket has no access logs.</strong> That needs a second bucket.</li>
+<li><strong>The networks have no flow logs.</strong> There are no servers, so there is no traffic to record.</li>
+<li><strong>A default security group has rules.</strong> It belongs to the network AWS creates in every new account, which my Terraform code didn’t manage.</li>
+</ul>
+<p>The last one is my favourite. Everything I built was locked down, and the failure was in something I never made. Infrastructure as code only protects what is in the code.</p>
+<h2>What I took from it</h2>
+<p>Keep the &quot;before&quot; report, because without it there is nothing to compare with. Read the passes as carefully as the failures. And write down why each remaining failure is there, so that it is a decision and not an oversight.</p>
+<p>This is a small personal lab, which I switch off when I’m not using it. It covers 17 controls, not the whole benchmark.</p>
+</div>
+
+<a class="next" href="/writing/stop-flag-guessing/"><span class="hand">Read next</span><strong>How 0xArena stops people guessing flags</strong></a></article>
+</main>
+<footer><p>Hafiz Shamnad, Bengaluru, India</p><p><a href="https://github.com/Hafiz-shamnad">GitHub</a> <a href="https://www.linkedin.com/in/hafiz-shamnad">LinkedIn</a> <a href="https://x.com/hafiz_shamnad">X</a> <a href="https://www.instagram.com/hafizzz.shd">Instagram</a> <a href="/feed.xml">RSS</a></p></footer>
+</body>
+</html>

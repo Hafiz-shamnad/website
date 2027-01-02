@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encrypted files can still be cut, swapped and rearranged</title>
+<meta name="description" content="Encrypting a large file in parts hides what is in it. Proving that nothing moved takes a little more.">
+<link rel="canonical" href="https://hafiz-shamnad.vercel.app/writing/encrypted-but-rearranged/">
+<meta property="og:type" content="article"><meta property="og:title" content="Encrypted files can still be cut, swapped and rearranged"><meta property="og:description" content="Encrypting a large file in parts hides what is in it. Proving that nothing moved takes a little more."><meta property="og:url" content="https://hafiz-shamnad.vercel.app/writing/encrypted-but-rearranged/"><meta property="og:image" content="https://hafiz-shamnad.vercel.app/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Writing by Hafiz Shamnad" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=7d71cc4f">
+<script type="module" src="/assets/site.js?v=756d6d0d"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="mark" href="/">Hafiz Shamnad</a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/#record">CTF record</a><a href="/#experience">Experience</a><a href="/writing/" aria-current="page">Writing</a><a href="/#contact">Contact</a></nav></header>
+<main id="main">
+<article class="post"><h1>Encrypted files can still be cut, swapped and rearranged</h1><p class="lead">Encrypting a large file in parts hides what is in it. Proving that nothing moved takes a little more.</p><p class="quiet"><time datetime="2027-01-02">2 January 2027</time>, 2 minute read</p>
+<div class="body"><p>FORTIX encrypts files with AES-256-GCM. GCM does two jobs: it hides the contents, and it adds a tag that shows whether they were changed. Flip one bit and the file won’t open.</p>
+<p>So is the file safe from tampering? If you encrypt it in one piece, yes. But a large video shouldn’t have to fit in memory, so FORTIX encrypts files in parts of 1 MB, each with its own tag. That opens a gap.</p>
+<h2>Every part is genuine, and the file is still wrong</h2>
+<p>Imagine a letter torn into numbered pages, each one signed. If the numbers aren’t covered by the signature, someone can reorder the pages and every signature still checks out. The same works on encrypted parts. Without knowing the key, someone with access to the disk could:</p>
+<ul>
+<li>swap two parts</li>
+<li>remove the last part, so that the file ends early</li>
+<li>put one encrypted file in the place of another</li>
+</ul>
+<p>Each part would still decrypt without an error. You would get the wrong file and no warning.</p>
+<h2>Put the position inside the encryption</h2>
+<p>Every GCM operation needs a nonce, a value that must never repeat under the same key. It is often random. FORTIX builds it from the part’s position instead, with a final byte that says whether this is the last part:</p>
+<pre tabindex="0"><code class="language-python">def nonce_for(number, last):
+    return number.to_bytes(11, &#39;big&#39;) + bytes([last])
+</code></pre>
+<p>When the file is read, the expected nonce is worked out from where the part is now:</p>
+<ul>
+<li><strong>Swapped parts</strong> are checked against the wrong number, so the tag fails.</li>
+<li><strong>A missing ending</strong> leaves a last part that was never marked as last, so the tag fails.</li>
+</ul>
+<p>Nothing extra is stored. Counting is safe here because every file has its own random key, so a nonce is never used twice with the same one. With one key shared by all files, this design would be dangerous. Reusing a nonce in GCM can expose the contents and let someone forge tags.</p>
+<h2>Tie each part to its file</h2>
+<p>Separate keys already stop one file from standing in for another. FORTIX also includes the file’s ID as associated data. That is information which isn’t secret, but must match for the tag to be valid:</p>
+<pre tabindex="0"><code class="language-python">cipher.encrypt(nonce_for(number, last), block, file_id.encode())
+</code></pre>
+<h2>Test it by attacking it</h2>
+<p>The tests damage a stored file in six ways: one bit flipped, one byte missing, the last part removed, two parts swapped, extra data added, and the file emptied. Another test swaps two whole files. All of them have to be noticed.</p>
+<h2>What this doesn’t catch</h2>
+<p>Someone who copies the whole vault today could put that copy back next month. Everything in it is genuine, only old. Noticing that needs a record kept somewhere else, and FORTIX doesn’t have one.</p>
+<p>If you need this in real work, use a library that has already solved it, such as the streaming encryption in Google’s Tink or in libsodium. Building it once is a good way to understand what they do for you.</p>
+<p>The code is in <code>vault.py</code> in the <a href="https://github.com/Hafiz-shamnad/FORTIX">FORTIX repository</a>.</p>
+</div>
+<p class="body">Project: <a href="/projects/fortix/">FORTIX</a></p>
+<a class="next" href="/writing/kerberos-in-java/"><span class="hand">Read next</span><strong>I built Kerberos in Java. Here is what it gets wrong</strong></a></article>
+</main>
+<footer><p>Hafiz Shamnad, Bengaluru, India</p><p><a href="https://github.com/Hafiz-shamnad">GitHub</a> <a href="https://www.linkedin.com/in/hafiz-shamnad">LinkedIn</a> <a href="https://x.com/hafiz_shamnad">X</a> <a href="https://www.instagram.com/hafizzz.shd">Instagram</a> <a href="/feed.xml">RSS</a></p></footer>
+</body>
+</html>

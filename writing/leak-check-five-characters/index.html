@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to check a password for leaks without sending it</title>
+<meta name="description" content="Five characters of a hash are enough to ask the question, and too few to give the password away.">
+<link rel="canonical" href="https://hafiz-shamnad.vercel.app/writing/leak-check-five-characters/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to check a password for leaks without sending it"><meta property="og:description" content="Five characters of a hash are enough to ask the question, and too few to give the password away."><meta property="og:url" content="https://hafiz-shamnad.vercel.app/writing/leak-check-five-characters/"><meta property="og:image" content="https://hafiz-shamnad.vercel.app/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Writing by Hafiz Shamnad" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=7d71cc4f">
+<script type="module" src="/assets/site.js?v=756d6d0d"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="mark" href="/">Hafiz Shamnad</a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/#record">CTF record</a><a href="/#experience">Experience</a><a href="/writing/" aria-current="page">Writing</a><a href="/#contact">Contact</a></nav></header>
+<main id="main">
+<article class="post"><h1>How to check a password for leaks without sending it</h1><p class="lead">Five characters of a hash are enough to ask the question, and too few to give the password away.</p><p class="quiet"><time datetime="2027-01-02">2 January 2027</time>, 2 minute read</p>
+<div class="body"><p>Have I Been Pwned keeps a huge list of passwords that have appeared in data breaches. A password manager should warn you if one of yours is on it. But sending your password to a website to ask whether it is safe would be a strange way to protect it.</p>
+<p>Vaultify gets the answer without sending the password. The method is simple enough to follow by hand.</p>
+<h2>Ask for a shelf, not a book</h2>
+<p>First, the password is turned into a SHA-1 hash, which is 40 characters long. For the word <code>password</code>, it starts with <code>5BAA6</code>.</p>
+<p>Vaultify sends only those five characters. The service replies with the rest of every leaked hash that starts the same way, and the last step happens on your own computer:</p>
+<pre tabindex="0"><code class="language-java">String hash = sha1(password);
+for (String line : lookup.apply(hash.substring(0, 5)).split(&quot;\\R&quot;)) {
+    String[] pair = line.trim().split(&quot;:&quot;);
+    if (pair.length == 2 &amp;&amp; pair[0].equalsIgnoreCase(hash.substring(5))) return Long.parseLong(pair[1]);
+}
+return 0;
+</code></pre>
+<p>It is like asking a librarian for a whole shelf, so they never learn which book you wanted. This idea is called k-anonymity: your request looks the same as the requests for everything else on that shelf.</p>
+<p>There are 16 possible characters in each of five places, so there are 1,048,576 shelves. When I asked for <code>5BAA6</code>, nearly 2,000 leaked passwords came back. The service can’t tell which of them I had in mind, or whether mine was on the list at all.</p>
+<h2>The size of the answer can talk too</h2>
+<p>The connection is encrypted, but someone watching it can still see how big the reply is. Shelves have different sizes, so the size could hint at which one you asked for.</p>
+<p>The service has an answer for that. If you send the header <code>Add-Padding: true</code>, it mixes in made-up entries to hide the real size. They are marked as seen 0 times, so Vaultify’s count stays correct without any extra code.</p>
+<h2>Isn’t SHA-1 broken?</h2>
+<p>For signatures, yes. People can make two different files with the same SHA-1 hash. That doesn’t matter here, because the hash is only a way to sort passwords onto shelves.</p>
+<p>SHA-1 would be a terrible way to store passwords, though, because it is fast to guess against. Vaultify protects your master password with Argon2id, which is slow on purpose.</p>
+<h2>What a clean result means</h2>
+<p>&quot;Not found&quot; means the password isn’t on this list. It doesn’t mean the password is strong. Your name and birthday might never have leaked, and someone who knows me could still guess it. That is why Vaultify also checks for weak and reused passwords.</p>
+<p>One of the tests makes sure that five characters are all that is ever sent. For a promise about privacy, that seemed like the right thing to test.</p>
+<p>The code is in <code>Leaks.java</code> in the <a href="https://github.com/Hafiz-shamnad/Vaultify">Vaultify repository</a>.</p>
+</div>
+<p class="body">Project: <a href="/projects/vaultify/">Vaultify</a></p>
+<a class="next" href="/writing/cant-show-your-password/"><span class="hand">Read next</span><strong>Why a good app can’t show you your password</strong></a></article>
+</main>
+<footer><p>Hafiz Shamnad, Bengaluru, India</p><p><a href="https://github.com/Hafiz-shamnad">GitHub</a> <a href="https://www.linkedin.com/in/hafiz-shamnad">LinkedIn</a> <a href="https://x.com/hafiz_shamnad">X</a> <a href="https://www.instagram.com/hafizzz.shd">Instagram</a> <a href="/feed.xml">RSS</a></p></footer>
+</body>
+</html>

@@ -11,7 +11,7 @@
 <link rel="icon" href="/assets/img/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Writing by Hafiz Shamnad" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=6a4681e9">
+<link rel="stylesheet" href="/assets/site.css?v=7d71cc4f">
 <script type="module" src="/assets/site.js?v=756d6d0d"></script>
 </head>
 <body class="inner">
@@ -25,7 +25,8 @@
 <figure class="wide"><img src="/assets/img/kerberos.webp" alt="Three towers joined by a lit path, one for each step of a Kerberos login" width="800" height="420" loading="lazy"></figure>
 <div class="body"><h2>Why I built it</h2><p>Kerberos sits behind most company logins. Building a small one showed me what each ticket is for, and what goes wrong without it.</p><h2>How it works</h2><dl class="parts"><div><dt>Three servers</dt><dd>An authentication server, a ticket-granting server and a service, each opening only the tickets meant for it.</dd></div><div><dt>Fresh keys</dt><dd>Every ticket carries a new random AES key.</dd></div><div><dt>What it rejects</dt><dd>Wrong passwords, unknown services, and session keys that don’t match the ticket.</dd></div></dl></div>
 
-<div class="body"><h2>Limits</h2><p>It is a learning project. Tickets never expire, can be reused, and aren’t protected from changes.</p><p>I wrote about this: <a href="/writing/kerberos-in-java/">I built Kerberos in Java. Here is what it gets wrong</a></p></div>
+<div class="body"><h2>Limits</h2><p>It is a learning project. Tickets never expire, can be reused, and aren’t protected from changes.</p></div>
+<div class="body"><h2>I wrote about this</h2><ul class="posts"><li><a href="/writing/kerberos-in-java/"><h3>I built Kerberos in Java. Here is what it gets wrong</h3><p>Writing a small version of the protocol showed me why the real one has so many parts.</p><span>2 minute read</span></a></li></ul></div>
 <a class="next" href="/projects/trustgrid/"><span class="hand">Next project</span><strong>TrustGrid</strong></a></article>
 </main>
 <footer><p>Hafiz Shamnad, Bengaluru, India</p><p><a href="https://github.com/Hafiz-shamnad">GitHub</a> <a href="https://www.linkedin.com/in/hafiz-shamnad">LinkedIn</a> <a href="https://x.com/hafiz_shamnad">X</a> <a href="https://www.instagram.com/hafizzz.shd">Instagram</a> <a href="/feed.xml">RSS</a></p></footer>

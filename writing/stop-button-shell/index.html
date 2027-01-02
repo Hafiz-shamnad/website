@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Stop button could run any command on the server</title>
+<meta name="description" content="Sentinel Dock is a security tool, and its first version had a serious hole. Here is the bug and the fix.">
+<link rel="canonical" href="https://hafiz-shamnad.vercel.app/writing/stop-button-shell/">
+<meta property="og:type" content="article"><meta property="og:title" content="Our Stop button could run any command on the server"><meta property="og:description" content="Sentinel Dock is a security tool, and its first version had a serious hole. Here is the bug and the fix."><meta property="og:url" content="https://hafiz-shamnad.vercel.app/writing/stop-button-shell/"><meta property="og:image" content="https://hafiz-shamnad.vercel.app/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Writing by Hafiz Shamnad" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=7d71cc4f">
+<script type="module" src="/assets/site.js?v=756d6d0d"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="mark" href="/">Hafiz Shamnad</a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/#record">CTF record</a><a href="/#experience">Experience</a><a href="/writing/" aria-current="page">Writing</a><a href="/#contact">Contact</a></nav></header>
+<main id="main">
+<article class="post"><h1>Our Stop button could run any command on the server</h1><p class="lead">Sentinel Dock is a security tool, and its first version had a serious hole. Here is the bug and the fix.</p><p class="quiet"><time datetime="2027-01-02">2 January 2027</time>, 2 minute read</p>
+<div class="body"><p>Sentinel Dock watches Docker containers and scans their images for vulnerabilities. I built it with teammates at college. When I came back to the code in December 2026, I found that the security tool was the weakest thing on the server.</p>
+<h2>The bug</h2>
+<p>Each container on the dashboard has a Stop button. The browser sends the container’s name, and the server runs this over SSH:</p>
+<pre tabindex="0"><code class="language-python">command = f&quot;docker stop {container_id}&quot;
+ssh.exec_command(command)
+</code></pre>
+<p>It works for a name like <code>web</code>. Now send this name instead:</p>
+<pre tabindex="0"><code>web; cat /etc/passwd
+</code></pre>
+<p>The shell on the other end sees two commands and runs both. This is command injection, and Restart and the live logs were built the same way.</p>
+<p>It was worse than that. We had added a login page with a one-time code, but the address behind the Stop button never checked whether you had used it. Anyone who could reach the app could send that request without logging in.</p>
+<h2>Fix one: allow only what Docker allows</h2>
+<p>Trying to remove dangerous characters is a losing game, because there is always one you forget. Docker already limits what a container can be called, so the app accepts that and nothing else:</p>
+<pre tabindex="0"><code class="language-python">CONTAINER_ID = re.compile(r&#39;[A-Za-z0-9][A-Za-z0-9_.-]{0,127}&#39;)
+
+if not CONTAINER_ID.fullmatch(str(container_id)):
+    errors.append(&quot;Invalid container ID&quot;)
+    continue
+</code></pre>
+<p>Two small choices matter here:</p>
+<ul>
+<li><strong>The first character can’t be a dash.</strong> Otherwise <code>-f</code> would pass, and Docker would read it as an option instead of a name.</li>
+<li><strong>It uses <code>fullmatch</code>.</strong> With <code>match</code> and a <code>$</code> at the end, Python would still accept a name followed by a line break, and a line break also starts a new command.</li>
+</ul>
+<h2>Fix two: locked unless listed</h2>
+<p>Adding a login check to each page means one forgotten page is an open door. That is what had happened. Now one function runs before every request and refuses anything that isn’t on a short public list:</p>
+<pre tabindex="0"><code class="language-python">PUBLIC_ENDPOINTS = {&#39;main.home&#39;, &#39;main.login&#39;, &#39;main.register&#39;, &#39;main.verify_otp&#39;}
+</code></pre>
+<p>A new page is now private by default. Forgetting something makes it too strict, which you notice at once.</p>
+<h2>Fix three: know who you are talking to</h2>
+<p>The old code accepted any SSH host key it was shown. Someone between the app and the Docker server could have pretended to be that server. The app now refuses to connect unless the key is already known.</p>
+<h2>Keep it fixed</h2>
+<p>A test sends <code>web; rm -rf /</code>, <code>$(id)</code> and <code>-f</code> to the stop, restart and backup actions, and checks that no command was run at all. If someone loosens the rule later, the test fails.</p>
+<p>One risk remains. An account that can control Docker can usually take over the whole machine, so the SSH key this app uses deserves as much care as the root password.</p>
+<p>The code is in the <a href="https://github.com/Hafiz-shamnad/SentinelDock">SentinelDock repository</a>, in <code>app/routes.py</code>.</p>
+</div>
+<p class="body">Project: <a href="/projects/sentinel-dock/">Sentinel Dock</a></p>
+<a class="next" href="/writing/url-checker-ssrf/"><span class="hand">Read next</span><strong>A URL checker that can’t be turned on its own network</strong></a></article>
+</main>
+<footer><p>Hafiz Shamnad, Bengaluru, India</p><p><a href="https://github.com/Hafiz-shamnad">GitHub</a> <a href="https://www.linkedin.com/in/hafiz-shamnad">LinkedIn</a> <a href="https://x.com/hafiz_shamnad">X</a> <a href="https://www.instagram.com/hafizzz.shd">Instagram</a> <a href="/feed.xml">RSS</a></p></footer>
+</body>
+</html>

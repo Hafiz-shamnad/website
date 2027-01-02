@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I ran the same simulated attack 10,000 times</title>
+<meta name="description" content="One run said the ransomware went nowhere. Another said it took seven devices. Both came from the same network.">
+<link rel="canonical" href="https://hafiz-shamnad.vercel.app/writing/one-simulation-run/">
+<meta property="og:type" content="article"><meta property="og:title" content="I ran the same simulated attack 10,000 times"><meta property="og:description" content="One run said the ransomware went nowhere. Another said it took seven devices. Both came from the same network."><meta property="og:url" content="https://hafiz-shamnad.vercel.app/writing/one-simulation-run/"><meta property="og:image" content="https://hafiz-shamnad.vercel.app/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Writing by Hafiz Shamnad" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=7d71cc4f">
+<script type="module" src="/assets/site.js?v=756d6d0d"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="mark" href="/">Hafiz Shamnad</a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/#record">CTF record</a><a href="/#experience">Experience</a><a href="/writing/" aria-current="page">Writing</a><a href="/#contact">Contact</a></nav></header>
+<main id="main">
+<article class="post"><h1>I ran the same simulated attack 10,000 times</h1><p class="lead">One run said the ransomware went nowhere. Another said it took seven devices. Both came from the same network.</p><p class="quiet"><time datetime="2027-01-02">2 January 2027</time>, 2 minute read</p>
+<div class="body"><p>SafeMesh, a project I built with teammates at college, can simulate an attack on a copy of your network. You choose a scenario and a starting device, and it shows what falls next. The map makes the result look certain. I wanted to know how certain it is.</p>
+<p>So I made up a network of 12 devices: a router, three Windows computers, a Linux server, a printer, two smart devices, two phones and two media devices. I started ransomware on one of the Windows computers and ran the simulation 10,000 times.</p>
+<h2>The same attack, different endings</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Devices compromised</th>
+<th>Share of runs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1, only the starting device</td>
+<td>17%</td>
+</tr>
+<tr>
+<td>2 to 4</td>
+<td>14%</td>
+</tr>
+<tr>
+<td>5 or 6</td>
+<td>49%</td>
+</tr>
+<tr>
+<td>7</td>
+<td>20%</td>
+</tr>
+</tbody></table></div>
+<p>Nothing about the network changed between runs. The simulator decides by chance which devices the attacker tries and whether each attempt works, based on things like open ports and missing patches. About one run in six says the attack goes nowhere. If that is the one you happen to see, you close the page feeling safe.</p>
+<h2>Does closing ports help?</h2>
+<p>Next I closed the file sharing and remote desktop ports that ransomware likes to use, and ran it all again. The average fell from 4.7 devices to 3.9. That is a real improvement.</p>
+<p>Then I asked a different question. What if you ran it once before the fix and once after, as most people would? I paired up the runs, and <strong>in 46% of the pairs, the network with the fix looked the same or worse.</strong></p>
+<p>With one run of each, you have close to an even chance of deciding that a good fix did nothing.</p>
+<h2>What I would change</h2>
+<ul>
+<li><strong>Run it many times, and show the spread.</strong> In my test, averages over a few hundred runs were steady enough to separate the two networks. &quot;Usually 5 to 7 devices, and sometimes none beyond the first&quot; is more honest than one dramatic map.</li>
+<li><strong>Compare before and after with the same number of runs</strong>, and report the difference.</li>
+<li><strong>Say what the numbers are.</strong> The chances in the simulator are sensible guesses that we wrote, not measurements from real attacks. They can show that one network looks better than another. They can’t tell you the odds of a real attack.</li>
+<li><strong>Use the real layout.</strong> At the moment any device can reach any other, so splitting a network into separate parts, one of the best defences, makes no difference to the result.</li>
+</ul>
+<h2>Beyond this project</h2>
+<p>The same trap is in any tool with chance inside it, and in plenty of real tests too. One phishing exercise or one good result is a single draw. Before trusting it, ask what you would see if you did it again.</p>
+<p>The simulator is in <code>backend/twin/simulator.py</code> in the <a href="https://github.com/Hafiz-shamnad/SafeMesh">SafeMesh repository</a>.</p>
+</div>
+<p class="body">Project: <a href="/projects/safemesh/">SafeMesh</a></p>
+<a class="next" href="/writing/aws-empty-passes/"><span class="hand">Read next</span><strong>My new AWS account passed 7 security checks. Three meant nothing</strong></a></article>
+</main>
+<footer><p>Hafiz Shamnad, Bengaluru, India</p><p><a href="https://github.com/Hafiz-shamnad">GitHub</a> <a href="https://www.linkedin.com/in/hafiz-shamnad">LinkedIn</a> <a href="https://x.com/hafiz_shamnad">X</a> <a href="https://www.instagram.com/hafizzz.shd">Instagram</a> <a href="/feed.xml">RSS</a></p></footer>
+</body>
+</html>
